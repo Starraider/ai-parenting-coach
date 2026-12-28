@@ -1,0 +1,6 @@
+interface:
+  display_name: "Co-Parent Conflict Bridge"
+  short_description: "Resolve method, goal, role, and transition conflicts in blended or separated families"
+  default_prompt: "Help me handle a parenting method, goal, or role conflict calmly and scientifically."
+policy:
+  allow_implicit_invocation: true

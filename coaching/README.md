@@ -11,6 +11,7 @@ Every generated coaching note, script, teaching plan, routine, and review is sto
 | `routines/` | Step-by-step daily and task routines (visual/checklist ready) | `/create-routine` or `habit-and-learning-designer` |
 | `guides/` | Personalized, printable general parenting guides, stage primers, and co-parent alignment guides | `/parent-guide` or `parent-educator` |
 | `practice/` | Calm-moment rehearsal logs, role-play takeaways, and active 1-week micro-habits | `/practice-parenting` or `parent-educator` |
+| `coparenting/` | Blended & two-household conflict-resolution plans, parallel messages, and loyalty-bind scripts | `/coparent-conflict` or `parent-educator` |
 | `reviews/` | Periodic progress reviews and age-transition strategy updates | `/progress-review` |
 
 ## Naming Convention
@@ -27,6 +28,7 @@ Examples:
 - `guides/2026-12-28-alex-mia-warm-firm-boundaries.md` (caregiver-specific)
 - `guides/2026-12-28-early-childhood-transitions-primer.md` (stage-only primer)
 - `practice/2026-12-28-alex-mia-warm-firm-boundaries-practice.md`
+- `coparenting/2026-12-28-mia-bedtime-method-conflict.md`
 - `reviews/2027-01-11-mia-review.md`
 
 ## Standard Frontmatter

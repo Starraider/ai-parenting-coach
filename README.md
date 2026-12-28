@@ -9,7 +9,7 @@ Raising a child means learning as a parent, too. Alongside concrete help for eve
 - **Handle hard moments with realistic words.** Get clear scripts you can actually use during meltdowns, bedtime battles, sibling arguments, or screen-time pushback, plus practical ways to repair things afterward if a situation went badly.
 - **Teach habits and daily routines.** Turn recurring friction like tidying a room, brushing teeth, or homework into step-by-step teaching plans and printable checklists sized to what your child can realistically manage at their current age.
 - **Grow your own skills as a parent.** Read tailored parenting guides and previews of upcoming developmental stages, or run short 3 to 5 minute role-play drills while everyone is calm. Rehearsing how to hold a firm, kind boundary in advance makes it much easier to follow through when things get tense.
-- **Keep track of progress and stay aligned.** Review what has been working as your child grows. You can also record your own parenting strengths, growth areas, triggers, and shared family agreements so solo parents and co-parents stay consistent without blame or side-taking.
+- **Keep track of progress and stay aligned—including blended & separated families.** Review what works as your child grows, configure optional self-authored parent/stepparent profiles across one or two households (cooperative blended, non-cooperative blended/parallel, or separated single parent), split cross-household goals from private household agreements, and use `/coparent-conflict` to handle method, goal, or role conflicts without blame or side-taking.
 
 ### What makes it different
 
@@ -49,7 +49,8 @@ Verification checks:
    - **Build a repeatable routine:** `/create-routine`
    - **Learn core parenting principles & stage primers:** `/parent-guide` (or read static evergreen guides in [knowledge/parent-learning/](knowledge/parent-learning/curriculum-index.md))
    - **Rehearse tough moments (3–5 min calm drill):** `/practice-parenting` (or copy [prompts/practice-roleplay.md](prompts/practice-roleplay.md))
-   - **(Optional) Add caregiver profiles & shared agreements:** `/setup-caregiver-profile`
+   - **(Optional) Add caregiver profiles & split household/cross-household agreements:** `/setup-caregiver-profile`
+   - **Resolve blended or separated co-parenting method/goal/role conflicts:** `/coparent-conflict` (or copy [prompts/coparent-conflict.md](prompts/coparent-conflict.md))
    - **Review progress, overdue refreshers & age transitions:** `/progress-review` (or copy [prompts/weekly-reflection.md](prompts/weekly-reflection.md))
    - **Pick or refresh the best LLM model per client:** see [LLM-Model-Recommendations.md](LLM-Model-Recommendations.md) or run `/update-llm-recommendations` quarterly
 3. **Review saved coaching notes:**
@@ -68,17 +69,17 @@ ai-parenting-coach/
 ├── profiles/                        # Stored child profiles (auto-loaded so you never repeat age/gender)
 │   ├── README.md
 │   ├── _template.md
-│   └── caregivers/                  # Optional self-authored parent profiles & family-agreements.md
+│   └── caregivers/                  # Optional self-authored parent/stepparent profiles & split agreements
 ├── scripts/
 │   ├── child_profile.py             # Stdlib Python CLI for child profile CRUD & live age/stage/transition info
-│   ├── caregiver_profile.py         # Non-blocking CLI for optional caregiver profiles & family agreements
+│   ├── caregiver_profile.py         # Non-blocking CLI for caregiver profiles, households & split agreements
 │   └── evidence_audit.py            # Freshness checker (knowledge + model guide) & pop-science blocklist linter
 ├── knowledge/                       # Shared scientific reference library
 │   ├── developmental-stages.md      # 6 age bands (0–17+ yrs), EF benchmarks & cleanup expectations
-│   ├── scientific-frameworks.md     # 11 tiered evidence-based frameworks with modern syntheses & boundaries
+│   ├── scientific-frameworks.md     # 12 tiered evidence-based frameworks with modern syntheses & boundaries
 │   ├── evidence-standards.md        # 3-tier evidence rubric, citation rules & anti-neuromyth blocklist
-│   ├── safety-and-boundaries.md     # Non-clinical scope, red flags, escalation & co-parent neutrality
-│   └── parent-learning/             # Curriculum index + 3 static evergreen reference guides
+│   ├── safety-and-boundaries.md     # Non-clinical scope, red flags, escalation & co-parent/parallel boundaries
+│   └── parent-learning/             # Curriculum index + 5 static evergreen reference guides
 ├── coaching/                        # Generated Markdown deliverables
 │   ├── README.md
 │   ├── situations/                  # Situation response scripts & repair notes
@@ -86,6 +87,7 @@ ai-parenting-coach/
 │   ├── routines/                    # Step-by-step daily/task routines
 │   ├── guides/                      # Tailored parent guides, stage primers & co-parent alignment
 │   ├── practice/                    # Role-play/refresher logs & 1-week micro-practice experiments
+│   ├── coparenting/                 # Blended & two-household conflict-resolution plans
 │   └── reviews/                     # Weekly/monthly reviews & age-transition updates
 ├── prompts/                         # Copy-paste structured prompt templates
 │   ├── README.md
@@ -95,6 +97,7 @@ ai-parenting-coach/
 │   ├── learn-topic-guide.md
 │   ├── practice-roleplay.md
 │   ├── coparent-alignment.md
+│   ├── coparent-conflict.md
 │   └── weekly-reflection.md
 ├── workflows/                       # Human-readable end-to-end parent playbooks
 │   ├── README.md
@@ -104,7 +107,8 @@ ai-parenting-coach/
 │   ├── 04-age-transition-review.md
 │   ├── 05-parent-learning-and-practice.md
 │   ├── 06-scientific-currency-audit.md
-│   └── 07-llm-model-recommendations-refresh.md
+│   ├── 07-llm-model-recommendations-refresh.md
+│   └── 08-blended-and-two-household-workflow.md
 ├── opencode.json                    # Project-level OpenCode config (enables skill permissions)
 ├── .agents/
 │   ├── skills/                      # Canonical portable Agent Skills (shared by all 4 clients)
@@ -115,6 +119,7 @@ ai-parenting-coach/
 │   │   ├── create-routine/
 │   │   ├── parent-guide/
 │   │   ├── practice-parenting/
+│   │   ├── coparent-conflict/
 │   │   ├── progress-review/
 │   │   └── update-llm-recommendations/
 │   └── agents/                      # Antigravity custom subagents (agent.md)
@@ -137,6 +142,7 @@ ai-parenting-coach/
 │       ├── create-routine/
 │       ├── parent-guide/
 │       ├── practice-parenting/
+│       ├── coparent-conflict/
 │       ├── progress-review/
 │       └── update-llm-recommendations/
 ├── .codex/
@@ -159,6 +165,7 @@ ai-parenting-coach/
         ├── create-routine.md
         ├── parent-guide.md
         ├── practice-parenting.md
+        ├── coparent-conflict.md
         ├── progress-review.md
         └── update-llm-recommendations.md
 ```
@@ -180,10 +187,10 @@ Each specialist exists natively in all four clients with identical responsibilit
 
 | Agent | Role | Access | Definitions |
 | --- | --- | --- | --- |
-| `developmental-psychologist` | Audits coaching drafts, parent guides, practice feedback, and co-parent neutrality across 8 checks: age appropriateness, evidence alignment, harm/anti-patterns, gender/bias, safety/scope, co-parent neutrality, scientific currency/anti-neuromyths, and cross-framework consistency | Read-only | [Antigravity](.agents/agents/developmental-psychologist/agent.md) · [Claude Code](.claude/agents/developmental-psychologist.md) · [Codex](.codex/agents/developmental-psychologist.toml) · [OpenCode](.opencode/agents/developmental-psychologist.md) |
-| `situation-response-coach` | Handles acute and recurring parenting situations with scripts and repair steps | Writes only to `coaching/situations/` | [Antigravity](.agents/agents/situation-response-coach/agent.md) · [Claude Code](.claude/agents/situation-response-coach.md) · [Codex](.codex/agents/situation-response-coach.toml) · [OpenCode](.opencode/agents/situation-response-coach.md) |
-| `habit-and-learning-designer` | Designs scaffolded skill-teaching plans and daily/task routines | Writes only to `coaching/teaching-plans/` and `coaching/routines/` | [Antigravity](.agents/agents/habit-and-learning-designer/agent.md) · [Claude Code](.claude/agents/habit-and-learning-designer.md) · [Codex](.codex/agents/habit-and-learning-designer.toml) · [OpenCode](.opencode/agents/habit-and-learning-designer.md) |
-| `parent-educator` | Creates tailored parent learning guides, stage primers, co-parent alignment guides, and short calm-moment practice drills | Writes only to `coaching/guides/` and `coaching/practice/` | [Antigravity](.agents/agents/parent-educator/agent.md) · [Claude Code](.claude/agents/parent-educator.md) · [Codex](.codex/agents/parent-educator.toml) · [OpenCode](.opencode/agents/parent-educator.md) |
+| `developmental-psychologist` | Audits coaching drafts, parent guides, practice feedback, conflict plans, and blended/two-household roles across 8 checks: age appropriateness, evidence alignment, harm/anti-patterns, gender/bias, safety/legal scope, co-parent neutrality/anti-triangulation, scientific currency/anti-neuromyths, and cross-framework consistency | Read-only | [Antigravity](.agents/agents/developmental-psychologist/agent.md) · [Claude Code](.claude/agents/developmental-psychologist.md) · [Codex](.codex/agents/developmental-psychologist.toml) · [OpenCode](.opencode/agents/developmental-psychologist.md) |
+| `situation-response-coach` | Handles acute and recurring parenting situations with scripts, transition-day care, and repair steps | Writes only to `coaching/situations/` | [Antigravity](.agents/agents/situation-response-coach/agent.md) · [Claude Code](.claude/agents/situation-response-coach.md) · [Codex](.codex/agents/situation-response-coach.toml) · [OpenCode](.opencode/agents/situation-response-coach.md) |
+| `habit-and-learning-designer` | Designs scaffolded skill-teaching plans and daily/task routines (shared two-household or one-household-resilient) | Writes only to `coaching/teaching-plans/` and `coaching/routines/` | [Antigravity](.agents/agents/habit-and-learning-designer/agent.md) · [Claude Code](.claude/agents/habit-and-learning-designer.md) · [Codex](.codex/agents/habit-and-learning-designer.toml) · [OpenCode](.opencode/agents/habit-and-learning-designer.md) |
+| `parent-educator` | Creates tailored parent learning guides, stage primers, co-parent alignment guides, blended/two-household conflict plans, and short calm-moment practice drills | Writes only to `coaching/guides/`, `coaching/practice/`, and `coaching/coparenting/` | [Antigravity](.agents/agents/parent-educator/agent.md) · [Claude Code](.claude/agents/parent-educator.md) · [Codex](.codex/agents/parent-educator.toml) · [OpenCode](.opencode/agents/parent-educator.md) |
 
 ## Scientific Basis and Safety
 

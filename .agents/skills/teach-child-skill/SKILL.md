@@ -10,12 +10,13 @@ Create a scientifically grounded, ZPD-calibrated teaching plan that guides a chi
 
 ## Steps
 
-1. **Load the active child profile (Profile-First Rule).**
+1. **Load the active child profile (Profile-First Rule) & optional household structure.**
    Run `python3 scripts/child_profile.py show --format json` (pass `--child <slug>` if the parent named a specific child).
    - If no profile exists, **stop** and invoke `setup-child-profile` first.
    - If multiple profiles exist without a unique default, ask one brief question naming the available slugs.
+   - Non-blocking check: run `python3 scripts/caregiver_profile.py list --format json` (and `show --include-agreements --format json` if configured) to check `family_structure` / `coparenting_mode` and `household_mode`.
 
-   Completion: live `age_display`, `developmental_stage`, `gender`, `pronouns`, and profile notes are loaded.
+   Completion: live `age_display`, `developmental_stage`, `gender`, `pronouns`, profile notes, and optional household structure are loaded.
 
 2. **Check developmental readiness.**
    Match the requested skill against [../../../knowledge/developmental-stages.md](../../../knowledge/developmental-stages.md) (including its cleanup benchmark when relevant).
@@ -30,6 +31,9 @@ Create a scientifically grounded, ZPD-calibrated teaching plan that guides a chi
    - **Exact parent scripts:** short, supportive invitations and specific behavioral/strategy praise.
    - **Motivation & nuanced reinforcement:** avoid reactive mid-resistance bribes, threats, or payoffs on already-enjoyable hobbies; explain how autonomy and competence sustain habits, and note when planned, short-term, faded reinforcement may selectively support mundane chores or EF/ADHD needs.
    - **Common setbacks & recovery:** what to do when the child resists, gets distracted, or regresses when tired.
+   - **Two-household / blended tailoring (when applicable):**
+     - *Cooperative (`blended-cooperative`, Scenario 1):* Offer a **Shared Two-Household Plan** (aligned core goal and specific praise cues across both homes, flexible local details/schedules) or a single-home plan.
+     - *Parallel / separated single-parent (`blended-parallel`, `separated-single-parent`, Scenarios 2 & 3):* Build a **One-Household-Resilient Plan**—track practice by **days in this home** (e.g., *"5 mornings at this house"*, never unbroken 7-day calendar streaks), include a gentle post-handoff step-back option, and avoid assuming a second adult is present in `single-parent` households.
 
 4. **Save the teaching plan.**
    Write `coaching/teaching-plans/YYYY-MM-DD-<child-slug>-<skill-slug>.md` using [templates/teaching-plan.md](templates/teaching-plan.md). Offer to create a matching visual/checklist routine via `/create-routine` and suggest a 2-week `/progress-review`.

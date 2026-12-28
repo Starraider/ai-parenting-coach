@@ -64,6 +64,21 @@ BLOCKLIST_PATTERNS: List[Tuple[str, str, str]] = [
         r"1-week micro-habit",
         "Use '1-week micro-practice experiment' (habit automaticity typically takes 6–10+ weeks per Singh et al., 2024).",
     ),
+    (
+        "pas_diagnosis",
+        r"parental alienation syndrome",
+        "Avoid unrecognized alienation-syndrome diagnosis labels; describe observable behaviors (badmouthing, interfering with handoffs, loyalty binds).",
+    ),
+    (
+        "narcissistic_ex_label",
+        r"\bnarcissistic ex\b",
+        "Avoid armchair personality-disorder labels for another adult; describe specific observable behaviors neutrally.",
+    ),
+    (
+        "day_one_stepparent_discipline",
+        r"equal disciplinarian from day 1",
+        "Use affinity-before-authority framing: biological parent leads primary discipline early while the stepparent builds trust and backs agreed rules.",
+    ),
 ]
 
 

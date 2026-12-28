@@ -12,11 +12,14 @@ Before giving parenting advice, scripts, teaching plans, routines, or reviews:
 3. **If exactly one profile exists:** Load it automatically with `python3 scripts/child_profile.py show`. Never ask the parent to repeat age or gender.
 4. **If multiple profiles exist:** Load the child named by the parent, or the profile marked `default_active: true` if the request is unambiguous. Otherwise ask one brief question to confirm which child the request concerns.
 
-## Optional Caregiver Profiles & Co-Parenting Neutrality
+## Optional Caregiver Profiles, Blended Families & Co-Parenting Neutrality
 
 - Caregiver profiles in `profiles/caregivers/` (`scripts/caregiver_profile.py`) are **strictly optional**—never block coaching when none exist.
-- During acute meltdowns (`/situation-coach`), **never** interrupt crisis help to ask "which parent are you?". Load caregiver context silently only when unambiguous, explicitly named, or a co-parent disagreement is raised.
-- During calm learning and practice (`/parent-guide`, `/practice-parenting`), if 2+ caregiver profiles exist with no default and none is named, ask briefly: *"For <Name1>, <Name2>, or both of you together?"*
+- Supports single households **and** three blended / separated two-household scenarios: **Scenario 1 (`blended-cooperative`)**, **Scenario 2 (`blended-parallel`)**, and **Scenario 3 (`separated-single-parent`)**.
+- **Split agreements architecture:** Store cross-household coordination separately in `cross-household-agreements.md` and each home's private rules/roles in `household-<slug>-agreements.md` (legacy `family-agreements.md` remains readable for backward compatibility).
+- **Never profile a non-participating parent:** Only consenting, participating adults receive caregiver profiles. Never apply armchair personality-disorder labels or unrecognized alienation-syndrome diagnoses; never give legal custody advice or suggest unsafe compromise under coercive control.
+- During acute meltdowns (`/situation-coach`), **never** interrupt crisis help to ask "which parent are you?". Load caregiver context silently only when unambiguous, explicitly named, or a co-parent/stepparent dynamic is raised.
+- During calm learning and practice (`/parent-guide`, `/practice-parenting`), if 2+ caregiver profiles exist with no default and none is named, ask briefly: *"For <Name1>, <Name2>, or both of you together?"* (including `<Household>` / cross-household options when 3+ span 2 homes).
 - Caregiver profiles are **self-authored only**: never store blame-laden statements written *about* one parent by another, never take sides, and never act as couples/marital therapy.
 
 ## Scientific and Age-Tailoring Standard
@@ -43,6 +46,7 @@ Save generated Markdown deliverables using the filename pattern `YYYY-MM-DD-<chi
 - Daily or task-specific routines → `coaching/routines/`
 - Personalized parent learning guides & stage primers → `coaching/guides/`
 - Calm-moment practice logs & 1-week micro-practice experiments → `coaching/practice/`
+- Blended & two-household conflict-resolution plans → `coaching/coparenting/`
 - Periodic progress and age-transition reviews → `coaching/reviews/`
 
 Include YAML frontmatter recording `child_id`, `child_age_at_time`, `developmental_stage`, `date`, `topic`, and `frameworks_used` (plus optional `caregiver_id`, `last_practiced`, and `next_review_date` for guides and practice logs) so notes remain searchable across age transitions.
@@ -52,13 +56,13 @@ Include YAML frontmatter recording `child_id`, `child_age_at_time`, `development
 | Path | Purpose |
 | --- | --- |
 | `profiles/` | Stored child profiles (`<child-slug>.md`), `_template.md`, and schema guide |
-| `profiles/caregivers/` | Optional self-authored caregiver profiles (`<slug>.md`), templates, and `family-agreements.md` |
+| `profiles/caregivers/` | Optional self-authored caregiver profiles (`<slug>.md`), split `cross-household-agreements.md` & `household-<slug>-agreements.md`, templates, and legacy `family-agreements.md` |
 | `scripts/child_profile.py` | Deterministic CLI to create, list, show, and switch child profiles with dynamic age/stage & transition countdown |
-| `scripts/caregiver_profile.py` | Non-blocking CLI to manage optional caregiver profiles and shared `family-agreements.md` |
+| `scripts/caregiver_profile.py` | Non-blocking CLI to manage optional caregiver profiles, households, stepparent stages, and split agreements |
 | `scripts/evidence_audit.py` | Deterministic CLI to check `knowledge/` and `LLM-Model-Recommendations.md` verification freshness and lint for blocklisted superseded/pop-science claims |
 | `LLM-Model-Recommendations.md` | Quarterly-refreshed model selection guide (best psychological advice & price-performance) for Antigravity, Claude Code, Codex, and OpenCode |
 | `knowledge/` | Shared developmental stages, scientific frameworks, evidence standards & anti-neuromyth blocklist, safety boundaries, and `parent-learning/` evergreen guides |
-| `coaching/` | Generated Markdown coaching outputs (`situations/`, `teaching-plans/`, `routines/`, `guides/`, `practice/`, `reviews/`) |
+| `coaching/` | Generated Markdown coaching outputs (`situations/`, `teaching-plans/`, `routines/`, `guides/`, `practice/`, `coparenting/`, `reviews/`) |
 | `prompts/` | Ready-to-paste structured prompt templates |
 | `workflows/` | End-to-end human-readable parenting workflow playbooks (including annual scientific currency audit) |
 | `.agents/skills/` | Canonical portable Agent Skills (Antigravity `/name`, Claude Code `/name` via `.claude/skills/`, Codex `$name`, OpenCode `skill` tool) |
@@ -74,19 +78,20 @@ Include YAML frontmatter recording `child_id`, `child_age_at_time`, `development
 
 ### Executable Skills and Client Invocation
 
-- **Antigravity:** `/setup-child-profile`, `/setup-caregiver-profile`, `/situation-coach`, `/teach-child-skill`, `/create-routine`, `/parent-guide`, `/practice-parenting`, `/progress-review`, `/update-llm-recommendations` (plus subagents in `.agents/agents/`).
-- **Claude Code:** `/setup-child-profile`, `/setup-caregiver-profile`, `/situation-coach`, `/teach-child-skill`, `/create-routine`, `/parent-guide`, `/practice-parenting`, `/progress-review`, `/update-llm-recommendations` (via `.claude/skills/` or automatic discovery), subagents in `.claude/agents/`, and rules via `CLAUDE.md` importing `@AGENTS.md`.
-- **Codex:** `$setup-child-profile`, `$setup-caregiver-profile`, `$situation-coach`, `$teach-child-skill`, `$create-routine`, `$parent-guide`, `$practice-parenting`, `$progress-review`, `$update-llm-recommendations` (or `/skills`), plus subagents in `.codex/agents/`.
-- **OpenCode:** `/setup-child-profile`, `/setup-caregiver-profile`, `/situation-coach`, `/teach-child-skill`, `/create-routine`, `/parent-guide`, `/practice-parenting`, `/progress-review`, `/update-llm-recommendations` (via `.opencode/commands/`), native `skill` tool (`.agents/skills/`), and `@<agent-name>` subagents in `.opencode/agents/`.
+- **Antigravity:** `/setup-child-profile`, `/setup-caregiver-profile`, `/situation-coach`, `/teach-child-skill`, `/create-routine`, `/parent-guide`, `/practice-parenting`, `/coparent-conflict`, `/progress-review`, `/update-llm-recommendations` (plus subagents in `.agents/agents/`).
+- **Claude Code:** `/setup-child-profile`, `/setup-caregiver-profile`, `/situation-coach`, `/teach-child-skill`, `/create-routine`, `/parent-guide`, `/practice-parenting`, `/coparent-conflict`, `/progress-review`, `/update-llm-recommendations` (via `.claude/skills/` or automatic discovery), subagents in `.claude/agents/`, and rules via `CLAUDE.md` importing `@AGENTS.md`.
+- **Codex:** `$setup-child-profile`, `$setup-caregiver-profile`, `$situation-coach`, `$teach-child-skill`, `$create-routine`, `$parent-guide`, `$practice-parenting`, `$coparent-conflict`, `$progress-review`, `$update-llm-recommendations` (or `/skills`), plus subagents in `.codex/agents/`.
+- **OpenCode:** `/setup-child-profile`, `/setup-caregiver-profile`, `/situation-coach`, `/teach-child-skill`, `/create-routine`, `/parent-guide`, `/practice-parenting`, `/coparent-conflict`, `/progress-review`, `/update-llm-recommendations` (via `.opencode/commands/`), native `skill` tool (`.agents/skills/`), and `@<agent-name>` subagents in `.opencode/agents/`.
 
 Skill roles:
 - `setup-child-profile` — Create, update, or switch the stored child profile (Step 1 for new families).
-- `setup-caregiver-profile` — Optional self-authored parent profiles and shared `family-agreements.md`.
+- `setup-caregiver-profile` — Optional self-authored parent/stepparent profiles, households, and split agreement files.
 - `situation-coach` — Respond effectively to a specific acute or recurring parenting situation.
 - `teach-child-skill` — Build a scaffolded, age-tailored teaching plan (e.g., cleaning up a room).
 - `create-routine` — Design an age-appropriate step-by-step daily or task routine.
 - `parent-guide` — Generate printable general parenting guides, stage-ahead primers, and co-parent alignment guides.
-- `practice-parenting` — Run short 3–5 minute role-plays, spaced refreshers, or co-parent tag-team drills.
+- `practice-parenting` — Run short 3–5 minute role-plays, spaced refreshers, tag-team, or Mode D blended/cross-household drills.
+- `coparent-conflict` — Resolve parenting method, goal, role, or transition conflicts across all 3 blended/separated scenarios.
 - `progress-review` — Review coaching notes, track age transitions, check overdue guides, and refine strategies.
 - `update-llm-recommendations` — Check staleness and refresh `LLM-Model-Recommendations.md` quarterly across Antigravity, Claude Code, Codex, and OpenCode.
 
@@ -100,8 +105,10 @@ python3 scripts/child_profile.py set-default --child "<slug>"
 
 python3 scripts/caregiver_profile.py list
 python3 scripts/caregiver_profile.py show --include-agreements
-python3 scripts/caregiver_profile.py create --name "<name>" --role "parent" --growth-edges "<self-identified focus>"
-python3 scripts/caregiver_profile.py init-agreements
+python3 scripts/caregiver_profile.py create --name "<name>" --role "stepdad" --household "home-a" --relationship-stage "early-bonding" --growth-edges "<self-identified focus>"
+python3 scripts/caregiver_profile.py init-cross-household --structure blended-cooperative
+python3 scripts/caregiver_profile.py init-household --household home-a --label "Home A" --mode blended-couple
+python3 scripts/caregiver_profile.py init-agreements  # legacy single-file helper
 
 python3 scripts/evidence_audit.py check
 python3 scripts/evidence_audit.py check --only-model-guide

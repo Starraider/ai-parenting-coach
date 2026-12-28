@@ -1,5 +1,5 @@
 ---
-description: Create or update optional self-authored caregiver profiles and shared family agreements.
+description: Create or update optional caregiver profiles and split household/cross-household agreements.
 ---
 
 Follow the canonical skill instructions in `.agents/skills/setup-caregiver-profile/SKILL.md` and its linked reference.

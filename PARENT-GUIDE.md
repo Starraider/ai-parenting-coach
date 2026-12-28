@@ -16,9 +16,9 @@ The **AI Parenting Coach** is like a calm, supportive parenting notebook on your
 - [How the 4 Apps Work (30-Second Cheat Sheet)](#how-the-4-apps-work-30-second-cheat-sheet)
 - [Part 1: Simple Step-by-Step Setup (5 Minutes, One Time)](#part-1-simple-step-by-step-setup-5-minutes-one-time)
 - [Part 2: Skills, Agents, and Prompts — What Is the Difference?](#part-2-skills-agents-and-prompts--what-is-the-difference)
-- [Part 3: Skills Guide (All 8 Everyday Actions)](#part-3-skills-guide-all-8-everyday-actions)
+- [Part 3: Skills Guide (All 9 Everyday Actions)](#part-3-skills-guide-all-9-everyday-actions)
 - [Part 4: Specialist Agents Guide (All 4 Team Members)](#part-4-specialist-agents-guide-all-4-team-members)
-- [Part 5: Fill-in-the-Blank Prompt Templates (All 7 Templates)](#part-5-fill-in-the-blank-prompt-templates-all-7-templates)
+- [Part 5: Fill-in-the-Blank Prompt Templates (All 8 Templates)](#part-5-fill-in-the-blank-prompt-templates-all-8-templates)
 - [Part 6: Where Everything Is Saved (and Ready-to-Read Guides)](#part-6-where-everything-is-saved-and-ready-to-read-guides)
 - [Part 7: A Simple, Stress-Free Weekly Rhythm](#part-7-a-simple-stress-free-weekly-rhythm)
 - [Part 8: Privacy & Safety Boundaries](#part-8-privacy--safety-boundaries)
@@ -188,12 +188,13 @@ Think of the system like a friendly family clinic with three simple tools:
 | Learning a parenting topic or previewing the next age stage | `parent-guide` | `parent-educator` | [learn-topic-guide.md](prompts/learn-topic-guide.md) |
 | Practicing a tough moment calmly (3–5 minutes) | `practice-parenting` | `parent-educator` | [practice-roleplay.md](prompts/practice-roleplay.md) |
 | Getting two parents on the same page (no blame) | `parent-guide` or `practice-parenting` | `parent-educator` | [coparent-alignment.md](prompts/coparent-alignment.md) |
+| Resolving blended or separated method/goal/role conflicts | `coparent-conflict` | `parent-educator` | [coparent-conflict.md](prompts/coparent-conflict.md) |
 | Checking if any advice is truly age-appropriate and safe | — | `developmental-psychologist` | — |
 | Reviewing wins, friction points, or an upcoming birthday | `progress-review` | — | [weekly-reflection.md](prompts/weekly-reflection.md) |
 
 ---
 
-## Part 3: Skills Guide (All 8 Everyday Actions)
+## Part 3: Skills Guide (All 9 Everyday Actions)
 
 ### 1. `setup-child-profile` — Add, Update, or Switch Your Child
 
@@ -459,7 +460,25 @@ Let's practice turning off the tablet before dinner when Mia begs for "just one 
 
 ---
 
-### 8. `progress-review` — Check Progress & Grow With Your Child
+### 8. `coparent-conflict` — Blended & Separated Co-Parent Conflict Bridge
+
+- **When to use it:** Whenever parenting **methods**, **goals/values**, **stepparent vs. biological parent roles**, or **two-household transitions** clash—across all three scenarios:
+  - **Scenario 1 (`blended-cooperative`):** Bio-parent + stepparent, and the other biological parent cooperates and uses this system too (each participating adult has their own profile).
+  - **Scenario 2 (`blended-parallel`):** Bio-parent + stepparent, while the other biological parent does *not* participate and uses different methods (no profile is ever created for them).
+  - **Scenario 3 (`separated-single-parent`):** Single mother or single father with no new partner, where the other biological parent still has divergent influence.
+- **What you get:** A safety-checked, neutral plan saved in `coaching/coparenting/` with a 2-week cooperative experiment (Scenario 1) **or** sphere-of-control triage, brief neutral written message draft, and child-facing *"different houses, different rules"* scripts (Scenarios 2 & 3)—plus stepparent role clarity whenever a blended couple is involved.
+
+```text
+/coparent-conflict
+Scenario: blended-parallel
+What happened: After weekend visits, Mia comes back tired and resists our bedtime timer, saying "At the other house I stay up late."
+Goal: Help me handle return-day pushback calmly without criticizing the other parent, and keep Home A consistent.
+```
+*(In **Codex**, change `/coparent-conflict` to `$coparent-conflict`.)*
+
+---
+
+### 9. `progress-review` — Check Progress & Grow With Your Child
 
 - **When to use it:** Every 2–4 weeks, after finishing a tough week, when a teaching plan feels stuck, or right around your child's birthday to see if expectations should shift to the next stage.
 - **What you get:** A look back across your saved notes showing what worked, any recurring patterns, 1–3 simple adjustments for the next couple of weeks, reminders for older guides worth a quick refresher, and a heads-up if your child is within 3 months of a new age stage. Saved in `coaching/reviews/`.
@@ -567,7 +586,7 @@ Please use the habit-and-learning-designer agent to create both a step-by-step t
 ### 3. `parent-educator` — The Calm-Time Teacher & Practice Coach
 
 - **When to use it:** When you want a calm-moment learning session that pairs reading a tailored guide with a quick 3-minute practice drill—or when you want help building a neutral co-parent alignment guide.
-- **What it can and cannot touch:** It writes **only** inside `coaching/guides/` and `coaching/practice/`. It never edits profiles or other folders.
+- **What it can and cannot touch:** It writes **only** inside `coaching/guides/`, `coaching/practice/`, and `coaching/coparenting/`. It never edits profiles or other folders.
 
 **Antigravity:**
 ```text
@@ -630,7 +649,7 @@ Please use the developmental-psychologist agent to review Mia's latest teaching 
 
 ---
 
-## Part 5: Fill-in-the-Blank Prompt Templates (All 7 Templates)
+## Part 5: Fill-in-the-Blank Prompt Templates (All 8 Templates)
 
 Sometimes you don't want to think about *what details* to type into the chat box. That's what the 7 fill-in-the-blank cards in the `prompts/` folder are for!
 
@@ -1025,7 +1044,13 @@ Goal: Agree on 2–3 core non-negotiables, where different styles are totally ok
 
 ---
 
-### 7. Weekly Reflection & Progress Review — [prompts/weekly-reflection.md](prompts/weekly-reflection.md)
+### 7. Co-Parent Conflict Bridge — [prompts/coparent-conflict.md](prompts/coparent-conflict.md)
+
+- **When to use it:** When parenting **methods**, **goals/values**, **stepparent roles**, or **two-household transitions** clash in a blended cooperative, blended parallel, or separated single-parent family. Copy the matching Scenario 1, 2, or 3 template from [prompts/coparent-conflict.md](prompts/coparent-conflict.md) (in **Codex**, change `/coparent-conflict` to `$coparent-conflict`).
+
+---
+
+### 8. Weekly Reflection & Progress Review — [prompts/weekly-reflection.md](prompts/weekly-reflection.md)
 
 - **When to use it:** At the end of a week, every couple of weeks, or around a birthday to celebrate small wins and fine-tune what isn't working yet.
 
@@ -1124,6 +1149,7 @@ Every time the coach makes a script, plan, routine, guide, or review, it saves a
 | `coaching/routines/` | Printable daily and task checklists (morning, bedtime, tidy-up) |
 | `coaching/guides/` | Personalized parent learning guides, next-stage primers, and co-parent alignment sheets |
 | `coaching/practice/` | Short practice drill summaries and your active 1-week mini-habit |
+| `coaching/coparenting/` | Blended & two-household conflict-resolution plans, parallel messages, and loyalty-bind scripts |
 | `coaching/reviews/` | Weekly/monthly check-ins and age-transition updates |
 
 Each file name starts with the date, your child's name, and the topic—for example: `2026-12-28-mia-bedtime-routine.md`—so everything stays neatly sorted.
@@ -1136,6 +1162,8 @@ Even before you ask a single question, you can open and read these anytime insid
 - [Tantrums, Meltdowns & Co-Regulation](knowledge/parent-learning/tantrums-and-coregulation.md) — What's happening during a meltdown and how to stay steady.
 - [Holding Warm, Firm Boundaries](knowledge/parent-learning/warm-firm-boundaries.md) — How to be kind *and* clear without giving in or yelling.
 - [How to Teach Skills, Chores & Habits by Age](knowledge/parent-learning/teaching-skills-by-age.md) — Realistic expectations from babies through teens.
+- [Blended Family Roles & Stepparent Bonding](knowledge/parent-learning/blended-family-roles.md) — Affinity before authority, role clarity, and calm scripts for blended households.
+- [Two Households, Transitions & Parallel Parenting](knowledge/parent-learning/two-households-and-parallel-parenting.md) — Cooperative and parallel strategies for raising resilient kids across two homes.
 
 ---
 

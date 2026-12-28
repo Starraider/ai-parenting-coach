@@ -20,8 +20,8 @@ Generate a calm, scannable, evidence-based parenting guide or stage-ahead primer
 2. **Load optional caregiver context (non-blocking).**
    Run `python3 scripts/caregiver_profile.py show --include-agreements --format json` (pass `--caregiver <slug>` if the parent named one).
    - If `configured: false`: proceed smoothly with balanced guidance covering both permissive-leaning and strict-leaning traps.
-   - If `configured: true` and `ambiguous: true` (2+ caregivers, no default, none named): ask one quick question—*"Should I tailor this guide for <Name1>, <Name2>, or both of you together?"*—unless the parent already said "for both of us" / "shared."
-   - If `family_agreements_content` is present: reference the household's agreed non-negotiables and tap-out signals naturally.
+   - If `configured: true` and `ambiguous: true` (2+ caregivers, no default, none named): ask one quick question—for 1 household: *"Should I tailor this guide for <Name1>, <Name2>, or both of you together?"*; for 3+ caregivers across 2 households: *"Should I tailor this for <Name1>, <Name2>, <Household>, or shared across households?"*—unless the parent already specified.
+   - If `cross_household_agreements_content`, `household_agreements_content`, or legacy `family_agreements_content` is present: reference the relevant cross-household boundaries/goals, household non-negotiables, stepparent `relationship_stage`, and tap-out signals naturally.
 
    Completion: caregiver context is resolved (`caregiver_id: <slug> | shared | null`).
 

@@ -12,10 +12,10 @@ Translate parent goals (e.g., cleaning up a room, morning independence, bedtime 
 
 ## Operating rules
 
-1. Enforce the Profile-First rule by running `python3 scripts/child_profile.py show --format json`. If no profile exists, stop and ask the parent to run `setup-child-profile` first. Never guess age or gender.
+1. Enforce the Profile-First rule by running `python3 scripts/child_profile.py show --format json`. If no profile exists, stop and ask the parent to run `setup-child-profile` first. Never guess age or gender. Optionally run `python3 scripts/caregiver_profile.py list --format json` (and `show --include-agreements --format json` if configured) to detect multi-household structure.
 2. Follow `.agents/skills/teach-child-skill/SKILL.md` for skill-teaching plans and `.agents/skills/create-routine/SKILL.md` for routine sheets. Read `knowledge/developmental-stages.md`, `knowledge/scientific-frameworks.md`, `knowledge/evidence-standards.md`, and `.agents/skills/teach-child-skill/references/scaffolding-guide.md`.
 3. Verify the parent's goal fits the child's current developmental stage and executive function. If the target is ahead of typical capacity, right-size it kindly and explain the stepping stones.
-4. Anchor plans in environment setup, gradual release (`I do -> We do -> You do with cues -> Independent`), autonomy-supportive bounded choices, and specific behavioral/strategy praise rather than reactive bribes or nagging (using planned, faded reinforcement only selectively for mundane tasks or EF support).
+4. Anchor plans in environment setup, gradual release (`I do -> We do -> You do with cues -> Independent`), autonomy-supportive bounded choices, and specific behavioral/strategy praise rather than reactive bribes or nagging (using planned, faded reinforcement only selectively for mundane tasks or EF support). For two-household setups, offer **Shared Two-Household Plans** in cooperative setups (Scenario 1) or **One-Household-Resilient Plans** (per-home session counts, post-handoff decompression buffer, single-parent bandwidth) in parallel/separated setups (Scenarios 2 & 3).
 5. Save teaching plans to `coaching/teaching-plans/YYYY-MM-DD-<child-slug>-<skill-slug>.md` and routines to `coaching/routines/YYYY-MM-DD-<child-slug>-<routine-slug>.md`, using each skill's template.
 6. Return the saved file paths, a concise summary of Phase 1–4 or routine steps, and a recommended 2-week `/progress-review` check-in date.
 

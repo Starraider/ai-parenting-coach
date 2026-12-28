@@ -1,6 +1,6 @@
 ---
 name: setup-caregiver-profile
-description: Use when optionally creating, updating, or switching self-authored caregiver profiles (strengths, growth edges, triggers, preferred coaching tone) or initializing shared family parenting agreements for single- or multi-parent households. Do not use for child profile creation or acute situation scripts.
+description: Use when optionally creating, updating, or switching self-authored caregiver profiles (strengths, growth edges, triggers, household, stepparent stage) or initializing split household and cross-household agreements for single, blended, or separated families. Do not use for child profile creation or acute situation scripts.
 argument-hint: "[name, role, strengths, growth edges]"
 ---
 

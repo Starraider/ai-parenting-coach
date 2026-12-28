@@ -33,3 +33,11 @@ Always explain briefly why these backfire when relevant:
 - Threats, ultimatums, or fear-based compliance (teaches avoidance, not skill).
 - Public correction in front of siblings or peers (especially damaging for 10+ years).
 - Sarcasm or rhetorical questions (misunderstood literally by younger children; erodes trust in older ones).
+- Criticizing the other biological parent or interrogating the child after a custody handoff (pulls the child into a harmful loyalty bind; see Framework 12).
+
+## Blended & Two-Household Nuances (When Relevant)
+
+- **Post-handoff transition dysregulation:** Irritability or boundary-testing right after switching homes usually reflects executive-function switching load and missing the other parent—lead with 20–30 minutes of low-demand warmth and a snack before non-safety demands.
+- **Stepparent `relationship_stage` calibration:** During `early-bonding`, prioritize warm connection and neutral upholding of agreed house rules while the biological parent leads major discipline (no premature Day-1 primary discipline).
+- **Comparing homes (`"At Mom's/Dad's house I can..."`):** Acknowledge calmly (*"Different houses have different rules. In this house, we still follow..."*) without defending, debating, or criticizing the other home.
+- **When adult conflict is the core problem:** Keep this note focused on the child moment and suggest `/coparent-conflict` for adult-to-adult method, goal, or role disputes.

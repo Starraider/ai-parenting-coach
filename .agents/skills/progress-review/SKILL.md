@@ -25,6 +25,7 @@ Synthesize saved coaching outputs for the active child, check for developmental 
    - `coaching/routines/`
    - `coaching/guides/` (note any guide whose `next_review_date` is today or earlier)
    - `coaching/practice/` (note active 1-week micro-practice experiments)
+   - `coaching/coparenting/` (note active 2-week cross-household experiments, parallel-boundary patterns, or role-clarity checks)
    - `coaching/reviews/` (most recent prior review, if any)
 
    Flag if any earlier note carries a **different** `developmental_stage` than the child's current stage—that signals an age transition requiring updated expectations. Also run `python3 scripts/evidence_audit.py check --warn-only` (non-blocking) to notice if any `knowledge/` file is due for an annual scientific-currency review.
@@ -43,7 +44,8 @@ Synthesize saved coaching outputs for the active child, check for developmental 
      - If `months_until_next_stage` is `<= 3`, recommend a stage-ahead primer via `/parent-guide`.
      - Suggest 1 topic guide (`/parent-guide`) matching recurring friction in `coaching/situations/`.
      - Flag any guide in `coaching/guides/` past its `next_review_date` for a 2–3 minute `/practice-parenting` refresher.
-     - If caregiver profiles or `family-agreements.md` exist, invite a quick self-check on each caregiver's growth edge or shared non-negotiables (never blame a partner).
+     - If caregiver profiles, `cross-household-agreements.md`, `household-*-agreements.md`, or legacy `family-agreements.md` exist, invite a quick self-check on each caregiver's growth edge or shared non-negotiables (never blame a partner or profile a non-participating parent).
+     - **Blended / two-household check (when configured):** review transition-day friction patterns, evaluate any active 2-week cross-household experiments, and (for stepparents) gently ask whether growing trust makes it time to revisit `relationship_stage` or `household-<id>-agreements.md` role clarity.
      - If `evidence_audit.py check --warn-only` flagged any overdue `knowledge/` files, note them briefly and suggest running `workflows/06-scientific-currency-audit.md`.
      - If `evidence_audit.py check --warn-only` flagged `LLM-Model-Recommendations.md` as `due_soon` or `overdue`, note it briefly and suggest running `/update-llm-recommendations` (`workflows/07-llm-model-recommendations-refresh.md`).
 

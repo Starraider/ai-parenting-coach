@@ -16,4 +16,4 @@ Goal: Agree on 2–3 core non-negotiables, where different styles are totally ok
 
 ## Tip
 
-Want to store shared household rules permanently? Run `/setup-caregiver-profile` and ask to initialize `profiles/caregivers/family-agreements.md`.
+Want to store rules permanently? Run `/setup-caregiver-profile` to initialize split agreement files (`cross-household-agreements.md` and per-household `household-<slug>-agreements.md`). For active method, goal, role, or two-household conflicts, use `/coparent-conflict` (or [coparent-conflict.md](coparent-conflict.md)).

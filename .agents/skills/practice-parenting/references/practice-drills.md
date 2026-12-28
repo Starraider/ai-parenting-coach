@@ -43,3 +43,16 @@ Offer one of two short scripts:
 2. **5-minute private debrief:** Practice bringing up a style difference later when calm using neutral, non-blaming language (*"At bedtime I noticed we got stuck—can we pick one shared rule for tomorrow while still doing it our own way?"*).
 
 Keep coaching strictly neutral—never coach one parent to "convince" or criticize the other.
+
+---
+
+## Mode D — Blended & Cross-Household Communication Rehearsal
+
+Best for blended families and separated/divorced two-household setups (Scenarios 1, 2, & 3). Pick **one** short drill (2–3 turns):
+
+1. **Cooperative cross-household proposal (Scenario 1):** Rehearse pitching a neutral, time-boxed 2-week experiment anchored in a shared child goal—without lecturing or defensiveness.
+2. **Parallel low-conflict message & "don't take the bait" (Scenarios 2 & 3):** Coach plays an irritated or blaming text; caregiver practices trimming their reply down to 3–5 brief, informative, neutral, firm sentences (`Tier 3` heuristic) focused strictly on logistics/safety.
+3. **Child loyalty-bind pushback:** Child says *"At Dad's/Mom's I never have to turn off the iPad!"* or repeats a critical comment. Practice validating briefly + holding the house rule neutrally with **zero badmouthing** and **zero interrogation**.
+4. **Stepparent boundary pushback + bio-parent backup:** Child says *"You're not my real mom/dad!"* Practice the stepparent's calm, warm-firm line (honoring `relationship_stage`) and the biological parent's 1-sentence backup.
+
+Keep coaching strictly neutral, safety-gated (never rehearse compromise under coercive control), and free of legal strategy or armchair diagnoses.

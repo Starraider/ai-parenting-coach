@@ -2,6 +2,9 @@
 caregiver_id: caregiver-slug
 name: Caregiver Name or Nickname
 role: parent
+# Optional for blended / two-household families:
+# household_id: home-a
+# relationship_stage: early-bonding  # stepparents only: early-bonding | transitioning | established
 default_active: false
 created_at: "YYYY-MM-DD"
 updated_at: "YYYY-MM-DD"
@@ -9,7 +12,7 @@ updated_at: "YYYY-MM-DD"
 
 # Caregiver Profile: Caregiver Name or Nickname
 
-> Write this profile in the first person about **your own** parenting habits—never as complaints about a co-parent.
+> Write this profile in the first person about **your own** parenting habits—never as complaints about a co-parent or ex-partner. Never create a profile for a non-participating parent.
 
 ## Natural Strengths
 
@@ -34,3 +37,4 @@ updated_at: "YYYY-MM-DD"
 ## Notes
 
 - Optional context (work schedule fatigue windows, preferred practice times).
+- Optional role labels: `bio-mom`, `bio-dad`, `bio-parent`, `stepmom`, `stepdad`, `stepparent`, `bonus-parent`, `parent`, `caregiver`.

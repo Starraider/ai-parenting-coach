@@ -23,6 +23,7 @@ Run a low-stakes, 3–5 minute behavioral rehearsal grounded in [../../../knowle
    - **Mode A — Scenario Role-Play (2–3 turns):** Realistic child pushback calibrated to the child's stage and caregiver's growth edge (e.g., holding a calm limit across escalating pleading without caving).
    - **Mode B — Guide Refresher (2–3 quick recall prompts):** Spaced active-recall check on an existing guide from `coaching/guides/` or `knowledge/parent-learning/`.
    - **Mode C — Co-Parent Alignment / Tag-Team Rehearsal:** Practice a calm tap-out hand-off or a 5-minute private alignment conversation without blame or undermining.
+   - **Mode D — Blended & Cross-Household Communication Rehearsal:** Practice (1) proposing a 2-week cooperative experiment across two homes (Scenario 1), (2) drafting a brief, neutral parallel-parenting message without taking bait (Scenarios 2 & 3), (3) responding to *"At the other house I can..."* without badmouthing, or (4) handling *"You're not my real mom/dad!"* with warm bio-parent backup.
 
 3. **Run the short rehearsal interactively.**
    - Keep each turn brisk (2–4 sentences per child line or prompt).

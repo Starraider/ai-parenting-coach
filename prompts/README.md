@@ -10,6 +10,7 @@ Ready-to-paste prompts you can use with or without slash commands. Every prompt 
 | [learn-topic-guide.md](learn-topic-guide.md) | Reading general guidelines or stage-ahead primers | `/parent-guide` |
 | [practice-roleplay.md](practice-roleplay.md) | 3–5 minute role-play or spaced guide refreshers | `/practice-parenting` |
 | [coparent-alignment.md](coparent-alignment.md) | Aligning two caregivers on shared rules & tag-team hand-offs | `/parent-guide` / `/practice-parenting` |
+| [coparent-conflict.md](coparent-conflict.md) | Resolving method, goal, role, or transition conflicts (all 3 blended/separated scenarios) | `/coparent-conflict` |
 | [weekly-reflection.md](weekly-reflection.md) | Reviewing wins, friction points, and next adjustments | `/progress-review` |
 
 ## Tip

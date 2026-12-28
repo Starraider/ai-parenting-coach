@@ -21,5 +21,7 @@ profiles/caregivers/*.md
 !profiles/caregivers/README.md
 !profiles/caregivers/_template.md
 !profiles/caregivers/_family-agreements-template.md
+!profiles/caregivers/_cross-household-agreements-template.md
+!profiles/caregivers/_household-agreements-template.md
 coaching/**/*.md
 !coaching/README.md

@@ -10,12 +10,13 @@ Design a predictable, age-calibrated routine sheet with clear transition cues an
 
 ## Steps
 
-1. **Load the active child profile (Profile-First Rule).**
+1. **Load the active child profile (Profile-First Rule) & optional household structure.**
    Run `python3 scripts/child_profile.py show --format json` (pass `--child <slug>` if specified).
    - If no profile exists, **stop** and invoke `setup-child-profile` first.
    - If multiple profiles exist without a unique default, ask one brief question naming the available slugs.
+   - Non-blocking check: run `python3 scripts/caregiver_profile.py list --format json` (and `show --include-agreements --format json` if configured) to detect `family_structure` / `coparenting_mode` and `household_mode`.
 
-   Completion: live `age_display`, `developmental_stage`, `gender`, `pronouns`, and profile notes are loaded.
+   Completion: live `age_display`, `developmental_stage`, `gender`, `pronouns`, profile notes, and optional household structure are loaded.
 
 2. **Right-size step count and format to developmental stage.**
    Check [../../../knowledge/developmental-stages.md](../../../knowledge/developmental-stages.md):
@@ -34,6 +35,9 @@ Design a predictable, age-calibrated routine sheet with clear transition cues an
    - Add one warm countdown/transition cue (e.g., 5-minute visual timer or song).
    - Include at least one bounded choice where the child has real ownership (e.g., music choice, order of two steps, pajama pick).
    - Keep a **minimum viable fallback** ("exhausted-night version") so the routine survives hard days without guilt.
+   - **Two-household / blended adaptation (when applicable):**
+     - *Cooperative (`blended-cooperative`, Scenario 1):* Offer a **Shared Two-Household Routine** or optional **Handoff / Transition Checklist** aligning only core anchors while allowing local flexibility.
+     - *Parallel / separated single-parent (`blended-parallel`, `separated-single-parent`, Scenarios 2 & 3):* Keep routines **One-Household-Resilient** (count *days in this home*, never unbroken 7-day streaks), include a calm **post-handoff decompression buffer**, and do not assume a second adult is available for tag-team steps in `single-parent` homes.
 
 4. **Save the routine sheet.**
    Write `coaching/routines/YYYY-MM-DD-<child-slug>-<routine-slug>.md` using [templates/routine-sheet.md](templates/routine-sheet.md) and confirm the file path. Offer to pair it with `/teach-child-skill` if any step is still brand new.

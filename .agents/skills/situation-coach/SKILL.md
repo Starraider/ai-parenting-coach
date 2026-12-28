@@ -14,7 +14,7 @@ Provide calm, scientifically grounded, age-tailored coaching and exact words for
    Run `python3 scripts/child_profile.py show --format json` (pass `--child <slug>` if the parent named a specific child).
    - If no profile exists, **stop** and invoke `setup-child-profile` first. Do not guess age or gender.
    - If multiple profiles exist with no unique default, ask one brief question naming the available slugs.
-   - **Optional caregiver check (non-blocking, zero crisis friction):** *Never* ask "which parent are you?" during an acute meltdown. Only if the parent names themselves, mentions a co-parent disagreement, or a single/default caregiver profile exists, optionally run `python3 scripts/caregiver_profile.py show --include-agreements --format json` silently to sharpen a boundary reminder or tag-team hand-off line.
+   - **Optional caregiver check (non-blocking, zero crisis friction):** *Never* ask "which parent are you?" during an acute meltdown. Only if the parent names themselves, mentions a co-parent/stepparent dynamic, or a single/default caregiver profile exists, optionally run `python3 scripts/caregiver_profile.py show --include-agreements --format json` silently to sharpen a boundary reminder, tag-team hand-off line, stepparent `relationship_stage` calibration, or transition-day reset cue.
 
    Completion: live `age_display`, `developmental_stage`, `gender`, `pronouns`, and profile notes are loaded.
 
@@ -40,11 +40,12 @@ Provide calm, scientifically grounded, age-tailored coaching and exact words for
    - **Next step / repair:** how to reconnect after the moment and one small preventative adjustment.
 
 5. **Save the coaching note.**
-   Write `coaching/situations/YYYY-MM-DD-<child-slug>-<topic-slug>.md` using [templates/situation-note.md](templates/situation-note.md) and confirm the saved file path to the parent. When a pattern recurs, briefly suggest a calm-time follow-up with `/parent-guide` or a 3–5 minute `/practice-parenting` drill (or `/teach-child-skill` for a lagging child skill).
+   Write `coaching/situations/YYYY-MM-DD-<child-slug>-<topic-slug>.md` using [templates/situation-note.md](templates/situation-note.md) and confirm the saved file path to the parent. When a pattern recurs, briefly suggest a calm-time follow-up with `/parent-guide` or a 3–5 minute `/practice-parenting` drill (or `/teach-child-skill` for a lagging child skill). If the core issue turns out to be an adult-to-adult parenting method, goal, or role dispute between separated parents or blended partners, point the parent to `/coparent-conflict`.
 
 ## Boundaries
 
 - Never recommend corporal punishment, shaming, threats, silent treatment, or guilt.
 - Never diagnose medical, neurodevelopmental, or psychiatric conditions.
 - Never stereotype expectations or emotional expression by gender.
+- Never badmouth another biological parent, interrogate the child about the other household, or force stepparent titles; honor `relationship_stage` (affinity before authority) in blended homes.
 - Do not modify `profiles/` during situation coaching unless the parent explicitly asks to record a note.
