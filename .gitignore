@@ -1,0 +1,21 @@
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Optional privacy rules — uncomment before pushing personal family data
+# to any shared or public Git remote:
+profiles/*.md
+!profiles/README.md
+!profiles/_template.md
+profiles/caregivers/*.md
+!profiles/caregivers/README.md
+!profiles/caregivers/_template.md
+!profiles/caregivers/_family-agreements-template.md
+coaching/**/*.md
+!coaching/README.md

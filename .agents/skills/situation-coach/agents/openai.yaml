@@ -1,0 +1,6 @@
+interface:
+  display_name: "Situation Coach"
+  short_description: "Evidence-based, age-tailored scripts and notes for parenting situations"
+  default_prompt: "Help me respond calmly and scientifically to a specific situation with my child."
+policy:
+  allow_implicit_invocation: true

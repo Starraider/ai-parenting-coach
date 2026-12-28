@@ -1,0 +1,6 @@
+interface:
+  display_name: "Setup Caregiver Profile"
+  short_description: "Optional self-authored parent profiles and shared family agreements"
+  default_prompt: "Create or update an optional caregiver profile with my own strengths, growth edges, and triggers."
+policy:
+  allow_implicit_invocation: true

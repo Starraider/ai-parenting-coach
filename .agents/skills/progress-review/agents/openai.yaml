@@ -1,0 +1,6 @@
+interface:
+  display_name: "Progress Review"
+  short_description: "Review coaching notes, track age transitions, and refine strategies"
+  default_prompt: "Review our recent coaching notes, check for any developmental stage shift, and suggest 1–3 adjustments."
+policy:
+  allow_implicit_invocation: true

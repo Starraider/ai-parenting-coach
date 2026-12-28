@@ -1,0 +1,6 @@
+interface:
+  display_name: "Setup Child Profile"
+  short_description: "Store a child's age/birth month and gender once for live age tailoring"
+  default_prompt: "Set up a child profile with name or nickname, birth month (YYYY-MM) or age, and gender."
+policy:
+  allow_implicit_invocation: true

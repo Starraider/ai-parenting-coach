@@ -1,0 +1,6 @@
+interface:
+  display_name: "Practice Parenting"
+  short_description: "Short 3–5 minute role-plays, refreshers, and tag-team drills"
+  default_prompt: "Run a quick 3–5 minute parenting role-play or refresher drill so I can practice responding calmly."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Create Routine"
+  short_description: "Printable, age-appropriate daily or task routines sized to executive function"
+  default_prompt: "Build an age-appropriate step-by-step routine for mornings, bedtime, or tidying up."
+policy:
+  allow_implicit_invocation: true

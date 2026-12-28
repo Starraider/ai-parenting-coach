@@ -1,0 +1,6 @@
+interface:
+  display_name: "Parent Guide"
+  short_description: "Readable, evidence-based parenting guides and stage-ahead primers"
+  default_prompt: "Create a concise, age-tailored parenting guide I can read when calm and practice over the next week."
+policy:
+  allow_implicit_invocation: true

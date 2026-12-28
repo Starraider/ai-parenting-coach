@@ -1,0 +1,6 @@
+interface:
+  display_name: "Teach Child Skill"
+  short_description: "Scaffolded teaching plans for chores, habits, and skills like room cleanup"
+  default_prompt: "Create an age-tailored, step-by-step teaching plan to help my child learn a new skill or habit."
+policy:
+  allow_implicit_invocation: true
