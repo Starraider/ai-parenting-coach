@@ -124,12 +124,11 @@ def parse_iso_date(value: Any) -> dt.date:
     return dt.date.fromisoformat(value.strip())
 
 
-def inspect_knowledge_file(path: Path, knowledge_dir: Path, today: dt.date) -> Dict[str, Any]:
-    rel = path.relative_to(knowledge_dir).as_posix()
+def inspect_verified_file(path: Path, display_name: str, today: dt.date) -> Dict[str, Any]:
     meta, _ = split_frontmatter(path.read_text(encoding="utf-8"))
     if not meta or "last_verified" not in meta:
         return {
-            "file": rel,
+            "file": display_name,
             "path": str(path),
             "last_verified": None,
             "review_interval_months": None,
@@ -142,7 +141,7 @@ def inspect_knowledge_file(path: Path, knowledge_dir: Path, today: dt.date) -> D
         verified_date = parse_iso_date(meta.get("last_verified"))
     except ValueError:
         return {
-            "file": rel,
+            "file": display_name,
             "path": str(path),
             "last_verified": str(meta.get("last_verified")),
             "review_interval_months": None,
@@ -170,7 +169,7 @@ def inspect_knowledge_file(path: Path, knowledge_dir: Path, today: dt.date) -> D
         status = "current"
 
     return {
-        "file": rel,
+        "file": display_name,
         "path": str(path),
         "last_verified": verified_date.isoformat(),
         "review_interval_months": interval,
@@ -180,18 +179,37 @@ def inspect_knowledge_file(path: Path, knowledge_dir: Path, today: dt.date) -> D
     }
 
 
+def inspect_knowledge_file(path: Path, knowledge_dir: Path, today: dt.date) -> Dict[str, Any]:
+    return inspect_verified_file(path, path.relative_to(knowledge_dir).as_posix(), today)
+
+
 def cmd_check(args: argparse.Namespace) -> int:
     knowledge_dir = Path(args.knowledge_dir).expanduser().resolve()
     today = dt.date.fromisoformat(args.today) if args.today else dt.date.today()
-
-    if not knowledge_dir.is_dir():
-        print(f"ERROR: Knowledge directory not found: {knowledge_dir}", file=sys.stderr)
-        return 1
-
-    files = sorted(
-        p for p in knowledge_dir.rglob("*.md") if not p.name.startswith("_")
+    model_guide_path = (
+        Path(args.model_guide).expanduser().resolve()
+        if args.model_guide
+        else (knowledge_dir.parent / "LLM-Model-Recommendations.md").resolve()
     )
-    results = [inspect_knowledge_file(p, knowledge_dir, today) for p in files]
+
+    if args.only_model_guide:
+        if not model_guide_path.is_file():
+            print(f"ERROR: Model recommendations guide not found: {model_guide_path}", file=sys.stderr)
+            return 1
+        results = [inspect_verified_file(model_guide_path, model_guide_path.name, today)]
+        header = f"LLM model recommendations freshness check (as of {today.isoformat()})"
+    else:
+        if not knowledge_dir.is_dir():
+            print(f"ERROR: Knowledge directory not found: {knowledge_dir}", file=sys.stderr)
+            return 1
+
+        files = sorted(
+            p for p in knowledge_dir.rglob("*.md") if not p.name.startswith("_")
+        )
+        results = [inspect_knowledge_file(p, knowledge_dir, today) for p in files]
+        if not args.no_model_guide and model_guide_path.is_file():
+            results.append(inspect_verified_file(model_guide_path, model_guide_path.name, today))
+        header = f"Knowledge-base & model-guide freshness check (as of {today.isoformat()})"
 
     counts = {
         "total": len(results),
@@ -216,7 +234,7 @@ def cmd_check(args: argparse.Namespace) -> int:
             )
         )
     else:
-        print(f"Knowledge-base freshness check (as of {today.isoformat()})")
+        print(header)
         for r in results:
             if r["status"] == "missing_metadata":
                 print(f"  [MISSING]  {r['file']} — missing/invalid last_verified frontmatter")
@@ -266,6 +284,9 @@ def collect_lint_targets(repo_root: Path) -> List[Path]:
             if path.resolve() in excluded:
                 continue
             targets.append(path)
+    model_guide = repo_root / "LLM-Model-Recommendations.md"
+    if model_guide.is_file() and model_guide.resolve() not in excluded:
+        targets.append(model_guide)
     return targets
 
 
@@ -331,12 +352,27 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_check = sub.add_parser(
-        "check", help="Check last_verified freshness across knowledge/**/*.md."
+        "check",
+        help="Check last_verified freshness across knowledge/**/*.md and LLM-Model-Recommendations.md.",
     )
     p_check.add_argument(
         "--knowledge-dir",
         default=str(default_repo_root() / "knowledge"),
         help="Path to the knowledge directory (default: <repo>/knowledge).",
+    )
+    p_check.add_argument(
+        "--model-guide",
+        help="Path to LLM-Model-Recommendations.md (default: <knowledge_dir>/../LLM-Model-Recommendations.md).",
+    )
+    p_check.add_argument(
+        "--no-model-guide",
+        action="store_true",
+        help="Skip checking LLM-Model-Recommendations.md.",
+    )
+    p_check.add_argument(
+        "--only-model-guide",
+        action="store_true",
+        help="Check only LLM-Model-Recommendations.md freshness.",
     )
     p_check.add_argument(
         "--today",

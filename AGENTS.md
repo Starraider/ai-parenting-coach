@@ -55,7 +55,8 @@ Include YAML frontmatter recording `child_id`, `child_age_at_time`, `development
 | `profiles/caregivers/` | Optional self-authored caregiver profiles (`<slug>.md`), templates, and `family-agreements.md` |
 | `scripts/child_profile.py` | Deterministic CLI to create, list, show, and switch child profiles with dynamic age/stage & transition countdown |
 | `scripts/caregiver_profile.py` | Non-blocking CLI to manage optional caregiver profiles and shared `family-agreements.md` |
-| `scripts/evidence_audit.py` | Deterministic CLI to check `knowledge/` verification freshness and lint for blocklisted superseded/pop-science claims |
+| `scripts/evidence_audit.py` | Deterministic CLI to check `knowledge/` and `LLM-Model-Recommendations.md` verification freshness and lint for blocklisted superseded/pop-science claims |
+| `LLM-Model-Recommendations.md` | Quarterly-refreshed model selection guide (best psychological advice & price-performance) for Antigravity, Codex, and OpenCode |
 | `knowledge/` | Shared developmental stages, scientific frameworks, evidence standards & anti-neuromyth blocklist, safety boundaries, and `parent-learning/` evergreen guides |
 | `coaching/` | Generated Markdown coaching outputs (`situations/`, `teaching-plans/`, `routines/`, `guides/`, `practice/`, `reviews/`) |
 | `prompts/` | Ready-to-paste structured prompt templates |
@@ -69,9 +70,9 @@ Include YAML frontmatter recording `child_id`, `child_age_at_time`, `development
 
 ### Executable Skills and Client Invocation
 
-- **Antigravity:** `/setup-child-profile`, `/setup-caregiver-profile`, `/situation-coach`, `/teach-child-skill`, `/create-routine`, `/parent-guide`, `/practice-parenting`, `/progress-review` (plus subagents in `.agents/agents/`).
-- **Codex:** `$setup-child-profile`, `$setup-caregiver-profile`, `$situation-coach`, `$teach-child-skill`, `$create-routine`, `$parent-guide`, `$practice-parenting`, `$progress-review` (or `/skills`), plus subagents in `.codex/agents/`.
-- **OpenCode:** `/setup-child-profile`, `/setup-caregiver-profile`, `/situation-coach`, `/teach-child-skill`, `/create-routine`, `/parent-guide`, `/practice-parenting`, `/progress-review` (via `.opencode/commands/`), native `skill` tool (`.agents/skills/`), and `@<agent-name>` subagents in `.opencode/agents/`.
+- **Antigravity:** `/setup-child-profile`, `/setup-caregiver-profile`, `/situation-coach`, `/teach-child-skill`, `/create-routine`, `/parent-guide`, `/practice-parenting`, `/progress-review`, `/update-llm-recommendations` (plus subagents in `.agents/agents/`).
+- **Codex:** `$setup-child-profile`, `$setup-caregiver-profile`, `$situation-coach`, `$teach-child-skill`, `$create-routine`, `$parent-guide`, `$practice-parenting`, `$progress-review`, `$update-llm-recommendations` (or `/skills`), plus subagents in `.codex/agents/`.
+- **OpenCode:** `/setup-child-profile`, `/setup-caregiver-profile`, `/situation-coach`, `/teach-child-skill`, `/create-routine`, `/parent-guide`, `/practice-parenting`, `/progress-review`, `/update-llm-recommendations` (via `.opencode/commands/`), native `skill` tool (`.agents/skills/`), and `@<agent-name>` subagents in `.opencode/agents/`.
 
 Skill roles:
 - `setup-child-profile` — Create, update, or switch the stored child profile (Step 1 for new families).
@@ -82,6 +83,7 @@ Skill roles:
 - `parent-guide` — Generate printable general parenting guides, stage-ahead primers, and co-parent alignment guides.
 - `practice-parenting` — Run short 3–5 minute role-plays, spaced refreshers, or co-parent tag-team drills.
 - `progress-review` — Review coaching notes, track age transitions, check overdue guides, and refine strategies.
+- `update-llm-recommendations` — Check staleness and refresh `LLM-Model-Recommendations.md` quarterly across Antigravity, Codex, and OpenCode.
 
 ### Profile CLIs
 
@@ -97,6 +99,7 @@ python3 scripts/caregiver_profile.py create --name "<name>" --role "parent" --gr
 python3 scripts/caregiver_profile.py init-agreements
 
 python3 scripts/evidence_audit.py check
+python3 scripts/evidence_audit.py check --only-model-guide
 python3 scripts/evidence_audit.py lint
 ```
 

@@ -27,6 +27,7 @@ Verification checks:
    - **Rehearse tough moments (3–5 min calm drill):** `/practice-parenting` (or copy [prompts/practice-roleplay.md](prompts/practice-roleplay.md))
    - **(Optional) Add caregiver profiles & shared agreements:** `/setup-caregiver-profile`
    - **Review progress, overdue refreshers & age transitions:** `/progress-review` (or copy [prompts/weekly-reflection.md](prompts/weekly-reflection.md))
+   - **Pick or refresh the best LLM model per client:** see [LLM-Model-Recommendations.md](LLM-Model-Recommendations.md) or run `/update-llm-recommendations` quarterly
 3. **Review saved coaching notes:**
    All generated Markdown outputs are saved with metadata under `coaching/` so you can revisit, print, or build on them over time.
 
@@ -35,6 +36,7 @@ Verification checks:
 ```text
 ai-parenting-coach/
 ├── AGENTS.md                        # Always-on workspace rules (Profile-First, scientific & safety standards)
+├── LLM-Model-Recommendations.md     # Quarterly LLM picks (quality & price-performance) for Antigravity, Codex & OpenCode
 ├── README.md                        # This overview and quick-start guide
 ├── .gitignore                       # Standard ignores + optional privacy rules for personal notes
 ├── profiles/                        # Stored child profiles (auto-loaded so you never repeat age/gender)
@@ -44,7 +46,7 @@ ai-parenting-coach/
 ├── scripts/
 │   ├── child_profile.py             # Stdlib Python CLI for child profile CRUD & live age/stage/transition info
 │   ├── caregiver_profile.py         # Non-blocking CLI for optional caregiver profiles & family agreements
-│   └── evidence_audit.py            # Freshness checker & superseded/pop-science blocklist linter
+│   └── evidence_audit.py            # Freshness checker (knowledge + model guide) & pop-science blocklist linter
 ├── knowledge/                       # Shared scientific reference library
 │   ├── developmental-stages.md      # 6 age bands (0–17+ yrs), EF benchmarks & cleanup expectations
 │   ├── scientific-frameworks.md     # 11 tiered evidence-based frameworks with modern syntheses & boundaries
@@ -75,7 +77,8 @@ ai-parenting-coach/
 │   ├── 03-teach-habit-workflow.md
 │   ├── 04-age-transition-review.md
 │   ├── 05-parent-learning-and-practice.md
-│   └── 06-scientific-currency-audit.md
+│   ├── 06-scientific-currency-audit.md
+│   └── 07-llm-model-recommendations-refresh.md
 ├── opencode.json                    # Project-level OpenCode config (enables skill permissions)
 ├── .agents/
 │   ├── skills/                      # Canonical portable Agent Skills (shared by all 3 clients)
@@ -86,7 +89,8 @@ ai-parenting-coach/
 │   │   ├── create-routine/
 │   │   ├── parent-guide/
 │   │   ├── practice-parenting/
-│   │   └── progress-review/
+│   │   ├── progress-review/
+│   │   └── update-llm-recommendations/
 │   └── agents/                      # Antigravity custom subagents (agent.md)
 │       ├── developmental-psychologist/
 │       ├── situation-response-coach/
@@ -112,7 +116,8 @@ ai-parenting-coach/
         ├── create-routine.md
         ├── parent-guide.md
         ├── practice-parenting.md
-        └── progress-review.md
+        ├── progress-review.md
+        └── update-llm-recommendations.md
 ```
 
 ## Why Executable Workflows Live in `.agents/skills/`

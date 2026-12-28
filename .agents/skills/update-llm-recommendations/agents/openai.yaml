@@ -1,0 +1,6 @@
+interface:
+  display_name: "Update LLM Recommendations"
+  short_description: "Refresh psychological-advice LLM picks across Antigravity, Codex, and OpenCode"
+  default_prompt: "Check whether LLM-Model-Recommendations.md is stale and refresh it using current benchmarks, pricing, and harness catalogs."
+policy:
+  allow_implicit_invocation: true
