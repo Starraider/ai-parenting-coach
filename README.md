@@ -37,6 +37,7 @@ Verification checks:
 ai-parenting-coach/
 ├── AGENTS.md                        # Always-on workspace rules (Profile-First, scientific & safety standards)
 ├── LLM-Model-Recommendations.md     # Quarterly LLM picks (quality & price-performance) for Antigravity, Codex & OpenCode
+├── LICENSE.md                       # Source-available non-commercial license (PolyForm-Noncommercial-1.0.0)
 ├── README.md                        # This overview and quick-start guide
 ├── .gitignore                       # Standard ignores + optional privacy rules for personal notes
 ├── profiles/                        # Stored child profiles (auto-loaded so you never repeat age/gender)
@@ -148,3 +149,11 @@ All coaching guidance is grounded in peer-reviewed developmental psychology fram
 ## Privacy
 
 Personal child profiles in `profiles/` and generated session notes in `coaching/` remain strictly local by default. Before pushing this repository to any shared or public Git remote, uncomment the optional privacy rules in [.gitignore](.gitignore) so family data is never committed.
+
+## License
+
+This repository is licensed under the **PolyForm Noncommercial License 1.0.0** (`PolyForm-Noncommercial-1.0.0`), a source-available, non-commercial license. See [LICENSE.md](LICENSE.md) for the full text.
+
+- **Permitted uses:** Personal, family, study, hobby, and qualifying non-commercial organizational uses (such as charities, educational institutions, public research/health organizations, and governments).
+- **Commercial use:** Any commercial use requires prior written permission or a separate commercial license from Sven Kalbhenn (`sven@skom.de`).
+- **Contributions:** If third-party contributions are accepted in the future, contributors will be asked to agree to a Contributor License Agreement (CLA) so the copyright holder retains the right to offer commercial licenses.
