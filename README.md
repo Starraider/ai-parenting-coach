@@ -2,6 +2,11 @@
 
 An evidence-based, local-first AI parenting coach system that works natively with **Antigravity**, **Codex**, and **OpenCode** while keeping a single source of truth in `AGENTS.md`, `knowledge/`, and `.agents/skills/`. It stores your child's profile once—age/birth month and gender—and automatically tailors every response script, teaching plan, routine, and review to their current developmental stage using established developmental psychology.
 
+> [!WARNING]
+> **Important Disclaimer — Use Entirely at Your Own Risk**
+>
+> The author takes **no responsibility or liability** for the use of this system or any outcomes resulting from it—including, for example, if a Large Language Model (LLM) gives incorrect recommendations that could potentially cause psychological harm. LLMs are probabilistic tools that **can give incorrect recommendations, hallucinate, and make mistakes**. Although this system is based on scientific findings, it was **neither programmed nor reviewed by a psychologist**. Always apply your own judgment and consult qualified professionals when in doubt. **Using this system is entirely at your own risk.**
+
 ## Supported Clients
 
 | Client | Rules | Skill / Command Invocation | Specialist Subagents | Project Config |
@@ -144,7 +149,7 @@ Each specialist exists natively in all three clients with identical responsibili
 
 ## Scientific Basis and Safety
 
-All coaching guidance is grounded in peer-reviewed developmental psychology frameworks summarized in [knowledge/scientific-frameworks.md](knowledge/scientific-frameworks.md), governed by the Evidence Tiers and anti-neuromyth rules in [knowledge/evidence-standards.md](knowledge/evidence-standards.md), and tailored to age-band capabilities in [knowledge/developmental-stages.md](knowledge/developmental-stages.md). This system is an educational coaching tool—not medical, psychiatric, or legal advice. See [knowledge/safety-and-boundaries.md](knowledge/safety-and-boundaries.md) for clinical boundaries and escalation criteria.
+All coaching guidance is grounded in peer-reviewed developmental psychology frameworks summarized in [knowledge/scientific-frameworks.md](knowledge/scientific-frameworks.md), governed by the Evidence Tiers and anti-neuromyth rules in [knowledge/evidence-standards.md](knowledge/evidence-standards.md), and tailored to age-band capabilities in [knowledge/developmental-stages.md](knowledge/developmental-stages.md). This system is an educational coaching tool—not medical, psychiatric, or legal advice. See [knowledge/safety-and-boundaries.md](knowledge/safety-and-boundaries.md) for clinical boundaries and escalation criteria. Although grounded in scientific findings, this system was neither programmed nor reviewed by a psychologist; LLMs can hallucinate, make mistakes, and give incorrect or potentially harmful recommendations. The author assumes no responsibility for its use—using this system is entirely at your own risk.
 
 ## Privacy
 

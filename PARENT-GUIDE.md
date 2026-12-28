@@ -4,6 +4,11 @@ Welcome! This guide is written for parents and caregivers—no tech skills neede
 
 The **AI Parenting Coach** is like a calm, supportive parenting notebook on your computer. You tell it your child's name (or nickname), birth month, and pronouns **once**. After that, every time you ask for help—whether it's a bedtime battle, a big tantrum, or teaching your child to clean up their room—it automatically adjusts its advice to your child's current age using trusted child-development science. It even saves printable notes on your computer so you can come back to them anytime.
 
+> [!WARNING]
+> **Important Notice — Use Entirely at Your Own Risk**
+>
+> Please read before you begin: The creator of this project takes **no responsibility** for the use of this system or any consequences of following its output—for example, if an AI gives incorrect advice that could potentially cause psychological harm. AI language models (LLMs) **can give incorrect recommendations, hallucinate (make things up), and make mistakes**. Although this system is based on scientific findings, it was **neither programmed nor reviewed by a psychologist**. Always trust your own judgment as a parent and seek qualified professional support whenever needed. **Using this system is entirely at your own risk.**
+
 > **Meet our example family:** To keep the examples easy to follow, this guide uses **Mia** (born May 2022, age 4, she/her), her younger brother **Leo** (born October 2024, age 2, he/him), and her two parents, **Alex** and **Sam**. Just swap in your own family's names and details when you try them!
 
 ## Inside This Guide
@@ -950,4 +955,5 @@ You don't need to use every tool every week. A tiny, sustainable rhythm works be
 
 - **Your family's privacy stays on your computer:** Child profiles (`profiles/`), optional parent profiles (`profiles/caregivers/`), and all saved coaching notes (`coaching/`) live right on your own computer. Feel free to use nicknames or initials if you prefer not to type legal names. This folder's privacy settings (`.gitignore`) are already turned on to help keep personal profiles and coaching notes out of shared online uploads.
 - **Educational coaching—not medical or crisis care:** This system shares evidence-based parenting education and practical everyday scripts. It is **not** a doctor, therapist, counselor, or legal adviser, and it cannot diagnose medical, developmental, or mental-health conditions.
+- **Use entirely at your own risk (No responsibility / Not reviewed by a psychologist):** Although this system is based on scientific findings, it was **neither programmed nor reviewed by a psychologist**. AI language models (LLMs) can hallucinate, make mistakes, and give incorrect recommendations that could potentially cause psychological harm. The creator takes **no responsibility** for how this system is used or for any advice it generates—**using this system is entirely at your own risk**.
 - **When to reach out for real-world help:** Please pause the coach and contact your child's pediatrician, a licensed family or mental-health professional, or local emergency/crisis support right away if you ever notice safety dangers, self-harm, suspected abuse, sudden major regressions, ongoing struggles that disrupt daily life, or an acute parent crisis. You can read the full boundaries anytime in [knowledge/safety-and-boundaries.md](knowledge/safety-and-boundaries.md).
