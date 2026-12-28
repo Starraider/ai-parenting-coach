@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(python3 scripts/child_profile.py list*)",
+      "Bash(python3 scripts/child_profile.py show*)",
+      "Bash(python3 scripts/caregiver_profile.py list*)",
+      "Bash(python3 scripts/caregiver_profile.py show*)",
+      "Bash(python3 scripts/evidence_audit.py *)",
+      "Skill(setup-child-profile)",
+      "Skill(setup-caregiver-profile)",
+      "Skill(situation-coach)",
+      "Skill(teach-child-skill)",
+      "Skill(create-routine)",
+      "Skill(parent-guide)",
+      "Skill(practice-parenting)",
+      "Skill(progress-review)",
+      "Skill(update-llm-recommendations)"
+    ]
+  }
+}

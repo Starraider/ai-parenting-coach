@@ -276,6 +276,7 @@ def collect_lint_targets(repo_root: Path) -> List[Path]:
         (repo_root / ".agents", "*.md"),
         (repo_root / ".codex", "*.toml"),
         (repo_root / ".opencode", "*.md"),
+        (repo_root / ".claude", "*.md"),
     ]
     for base, pattern in scan_specs:
         if not base.is_dir():
@@ -284,9 +285,10 @@ def collect_lint_targets(repo_root: Path) -> List[Path]:
             if path.resolve() in excluded:
                 continue
             targets.append(path)
-    model_guide = repo_root / "LLM-Model-Recommendations.md"
-    if model_guide.is_file() and model_guide.resolve() not in excluded:
-        targets.append(model_guide)
+    for root_file in ("LLM-Model-Recommendations.md", "CLAUDE.md"):
+        candidate = repo_root / root_file
+        if candidate.is_file() and candidate.resolve() not in excluded:
+            targets.append(candidate)
     return targets
 
 
@@ -388,7 +390,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_lint = sub.add_parser(
         "lint",
-        help="Scan knowledge/, .agents/, .codex/, and .opencode/ for blocklisted superseded phrases.",
+        help="Scan knowledge/, .agents/, .codex/, .opencode/, .claude/, and CLAUDE.md for blocklisted superseded phrases.",
     )
     p_lint.add_argument(
         "--repo-root",

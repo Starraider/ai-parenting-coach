@@ -13,7 +13,7 @@ The **AI Parenting Coach** is like a calm, supportive parenting notebook on your
 
 ## Inside This Guide
 
-- [How the 3 Apps Work (30-Second Cheat Sheet)](#how-the-3-apps-work-30-second-cheat-sheet)
+- [How the 4 Apps Work (30-Second Cheat Sheet)](#how-the-4-apps-work-30-second-cheat-sheet)
 - [Part 1: Simple Step-by-Step Setup (5 Minutes, One Time)](#part-1-simple-step-by-step-setup-5-minutes-one-time)
 - [Part 2: Skills, Agents, and Prompts — What Is the Difference?](#part-2-skills-agents-and-prompts--what-is-the-difference)
 - [Part 3: Skills Guide (All 8 Everyday Actions)](#part-3-skills-guide-all-8-everyday-actions)
@@ -25,15 +25,15 @@ The **AI Parenting Coach** is like a calm, supportive parenting notebook on your
 
 ---
 
-## How the 3 Apps Work (30-Second Cheat Sheet)
+## How the 4 Apps Work (30-Second Cheat Sheet)
 
-You can use this parenting coach with any one of three apps: **Antigravity**, **Codex**, or **OpenCode**. You only need **one** of them! They all give you the exact same parenting help and save your notes to the same folders—the only tiny difference is the shortcut symbol you type at the start of a message:
+You can use this parenting coach with any one of four apps: **Antigravity**, **Claude Code**, **Codex**, or **OpenCode**. You only need **one** of them! They all give you the exact same parenting help and save your notes to the same folders—the only tiny difference is the shortcut symbol you type at the start of a message:
 
-| What You Want to Do | Antigravity | Codex | OpenCode |
-| --- | --- | --- | --- |
-| **Use a Skill** (everyday action) | Type `/<skill-name>` (or just ask in plain English) | Type `$<skill-name>` (or type `/skills` to pick from a list, or ask in plain English) | Type `/<skill-name>` (or just ask in plain English) |
-| **Call a Specialist Agent** (specific helper) | Ask for the specialist by name in plain English | Ask for the specialist by name in plain English | Type `@<agent-name>` at the start of your message |
-| **Paste a Prompt Template** | Paste it straight into the chat box (keep `/` at the top) | Paste it in, and change the `/` on the first line to `$` | Paste it straight into the chat box (keep `/` at the top) |
+| What You Want to Do | Antigravity | Claude Code | Codex | OpenCode |
+| --- | --- | --- | --- | --- |
+| **Use a Skill** (everyday action) | Type `/<skill-name>` (or just ask in plain English) | Type `/<skill-name>` (or just ask in plain English) | Type `$<skill-name>` (or type `/skills` to pick from a list, or ask in plain English) | Type `/<skill-name>` (or just ask in plain English) |
+| **Call a Specialist Agent** (specific helper) | Ask for the specialist by name in plain English | Ask for the specialist by name in plain English | Ask for the specialist by name in plain English | Type `@<agent-name>` at the start of your message |
+| **Paste a Prompt Template** | Paste it straight into the chat box (keep `/` at the top) | Paste it straight into the chat box (keep `/` at the top) | Paste it in, and change the `/` on the first line to `$` | Paste it straight into the chat box (keep `/` at the top) |
 
 If you ever forget a shortcut symbol, don't worry—you can always just type what you need in everyday English, and the coach will figure out what to do.
 
@@ -44,12 +44,13 @@ If you ever forget a shortcut symbol, don't worry—you can always just type wha
 ### Before You Start (What You Need)
 
 - The `ai-parenting-coach` folder saved somewhere easy to find on your computer (for example, inside your *Documents* folder).
-- **One** of the three apps installed on your computer: **Antigravity**, **Codex**, or **OpenCode**.
+- **One** of the four apps installed on your computer: **Antigravity**, **Claude Code**, **Codex**, or **OpenCode**.
 - *Good to know:* A small helper tool called **Python 3** runs quietly in the background to calculate your child's exact age each month. It is already built into most Macs. If your app ever shows a message saying Python is missing, ask whoever helped you install the app to add Python 3 for you—you will never need to touch it yourself.
 
 ### Step 1: Open the Folder in Your App
 
 - **Antigravity:** Open Antigravity and choose to open the `ai-parenting-coach` folder as your workspace/project.
+- **Claude Code:** Open or start Claude Code inside the `ai-parenting-coach` folder.
 - **Codex:** Open or start Codex inside the `ai-parenting-coach` folder.
 - **OpenCode:** Open or start OpenCode inside the `ai-parenting-coach` folder.
 
@@ -76,6 +77,15 @@ If the reply mentions **child profiles**, **age-tailored parenting coaching**, a
 Type one of these messages into the chat box:
 
 **Antigravity:**
+```text
+/setup-child-profile
+Name: Mia
+Birth month: May 2022
+Gender / pronouns: girl, she/her
+Notes: Loves building Lego and bedtime stories. Transitions away from play are often tricky when she is hungry or tired.
+```
+
+**Claude Code:**
 ```text
 /setup-child-profile
 Name: Mia
@@ -113,6 +123,16 @@ This step is **100% optional**. You can skip it completely and still get full co
 If you *do* want advice tailored to your own parenting habits—like staying calm when tears start instead of giving in, or avoiding long lectures when you're tired—you can create a quick profile for yourself. In two-parent homes, each parent writes **only about themselves** (never complaints about the other parent), and you can optionally create a short shared sheet of house rules and a calm "tap-out" phrase.
 
 **Antigravity:**
+```text
+/setup-caregiver-profile
+Name: Alex
+Role: parent
+Strengths: Playful, warm, good at noticing feelings.
+Hard moments (what I want to work on): Saying "five more minutes" when tears start instead of holding a calm limit.
+Also please help us set up our shared family agreements sheet.
+```
+
+**Claude Code:**
 ```text
 /setup-caregiver-profile
 Name: Alex
@@ -186,6 +206,12 @@ Think of the system like a friendly family clinic with three simple tools:
 Please add my younger son Leo. He was born in October 2024, uses he/him pronouns, and likes stacking cups and trucks. Keep Mia as my default child for now.
 ```
 
+**Claude Code:**
+```text
+/setup-child-profile
+Please add my younger son Leo. He was born in October 2024, uses he/him pronouns, and likes stacking cups and trucks. Keep Mia as my default child for now.
+```
+
 **Codex:**
 ```text
 $setup-child-profile
@@ -208,6 +234,15 @@ Please add my younger son Leo. He was born in October 2024, uses he/him pronouns
 - **What you get:** A self-authored card inside `profiles/caregivers/` (and optionally `profiles/caregivers/family-agreements.md`).
 
 **Antigravity:**
+```text
+/setup-caregiver-profile
+Name: Sam
+Role: parent
+Strengths: Steady and consistent with routines and bedtime timing.
+Growth edge: Staying warm and connected instead of rushing or lecturing when I'm tired.
+```
+
+**Claude Code:**
 ```text
 /setup-caregiver-profile
 Name: Sam
@@ -251,6 +286,12 @@ Growth edge: Staying warm and connected instead of rushing or lecturing when I'm
 Rapid mode: Mia is crying and refusing to put on her shoes to leave for preschool. We need to leave in 5 minutes and I feel myself getting tense. Give me short calm words to say right now.
 ```
 
+**Claude Code:**
+```text
+/situation-coach
+Rapid mode: Mia is crying and refusing to put on her shoes to leave for preschool. We need to leave in 5 minutes and I feel myself getting tense. Give me short calm words to say right now.
+```
+
 **Codex:**
 ```text
 $situation-coach
@@ -273,6 +314,12 @@ Rapid mode: Mia is crying and refusing to put on her shoes to leave for preschoo
 - **What you get:** A realistic, age-sized teaching plan covering: setting up the space so it's easy to succeed, four gradual steps (*I show you → We do it together → You do it with gentle reminders → You do it on your own*), exact encouraging words, and what to do on tired or stubborn days. Saved in `coaching/teaching-plans/`.
 
 **Antigravity:**
+```text
+/teach-child-skill
+I want to teach Mia to put away her toys before bedtime story. Right now she gets overwhelmed and walks away whenever I say "clean your room." We have 5–10 minutes and open bins on a low shelf.
+```
+
+**Claude Code:**
 ```text
 /teach-child-skill
 I want to teach Mia to put away her toys before bedtime story. Right now she gets overwhelmed and walks away whenever I say "clean your room." We have 5–10 minutes and open bins on a low shelf.
@@ -305,6 +352,12 @@ I want to teach Mia to put away her toys before bedtime story. Right now she get
 Please make a calm, printable bedtime routine for Mia. She does best with 4 simple steps, a timer warning before cleanup, and a bedtime story at the end. Include a short backup version for super tired nights.
 ```
 
+**Claude Code:**
+```text
+/create-routine
+Please make a calm, printable bedtime routine for Mia. She does best with 4 simple steps, a timer warning before cleanup, and a bedtime story at the end. Include a short backup version for super tired nights.
+```
+
 **Codex:**
 ```text
 $create-routine
@@ -327,6 +380,14 @@ Please make a calm, printable bedtime routine for Mia. She does best with 4 simp
 - **What you get:** A short, 5–8 minute printable guide tailored to your child's stage (and optionally your own parent growth edge), including one tiny **1-week experiment** to try in real life. Saved in `coaching/guides/`. *(Tip: You can also read 3 ready-made evergreen guides anytime inside `knowledge/parent-learning/`—see [Part 6](#part-6-where-everything-is-saved-and-ready-to-read-guides).)*
 
 **Antigravity:**
+```text
+/parent-guide
+Topic: Holding warm, firm boundaries without giving in.
+For: Alex (me)
+My hardest part is feeling guilty when Mia cries and saying "okay, five more minutes." Give me a short guide plus a quick fridge cheat-sheet.
+```
+
+**Claude Code:**
 ```text
 /parent-guide
 Topic: Holding warm, firm boundaries without giving in.
@@ -370,6 +431,14 @@ Caregiver: Alex
 Let's practice turning off the tablet before dinner when Mia begs for "just one more episode" and starts crying.
 ```
 
+**Claude Code:**
+```text
+/practice-parenting
+Mode: Role-Play (3 short rounds)
+Caregiver: Alex
+Let's practice turning off the tablet before dinner when Mia begs for "just one more episode" and starts crying.
+```
+
 **Codex:**
 ```text
 $practice-parenting
@@ -403,6 +472,14 @@ Wins: Bedtime picture chart helped her pick up her blocks twice!
 Still tricky: Turning off the tablet right before dinner.
 ```
 
+**Claude Code:**
+```text
+/progress-review
+Please review Mia's saved notes from the past 2 weeks.
+Wins: Bedtime picture chart helped her pick up her blocks twice!
+Still tricky: Turning off the tablet right before dinner.
+```
+
 **Codex:**
 ```text
 $progress-review
@@ -427,7 +504,7 @@ Still tricky: Turning off the tablet right before dinner.
 
 Most of the time, typing a Skill from Part 3 is all you need. But you also have **4 specialist team members** you can call on directly—each with a focused job and built-in safety boundaries so they never accidentally mess up your other files.
 
-> **Quick reminder:** In **Antigravity** and **Codex**, just ask for the specialist by name in plain English. In **OpenCode**, put `@` right in front of the specialist's name (for example, `@developmental-psychologist`).
+> **Quick reminder:** In **Antigravity**, **Claude Code**, and **Codex**, just ask for the specialist by name in plain English. In **OpenCode**, put `@` right in front of the specialist's name (for example, `@developmental-psychologist`).
 
 ### 1. `situation-response-coach` — The Calm Tough-Moment Specialist
 
@@ -435,6 +512,11 @@ Most of the time, typing a Skill from Part 3 is all you need. But you also have 
 - **What it can and cannot touch:** It writes **only** inside `coaching/situations/`. It never edits your child's profile, your parent profile, or the science library.
 
 **Antigravity:**
+```text
+Please use the situation-response-coach specialist to help me with Mia hitting her little brother Leo when he grabs her Lego. Give me calm words for the moment and a plan to prevent it next time.
+```
+
+**Claude Code:**
 ```text
 Please use the situation-response-coach specialist to help me with Mia hitting her little brother Leo when he grabs her Lego. Give me calm words for the moment and a plan to prevent it next time.
 ```
@@ -463,6 +545,11 @@ Please use the situation-response-coach agent to help me with Mia hitting her li
 Please use the habit-and-learning-designer specialist to create both a step-by-step teaching plan and a simple printable morning checklist so Mia can start getting dressed with less nagging.
 ```
 
+**Claude Code:**
+```text
+Please use the habit-and-learning-designer specialist to create both a step-by-step teaching plan and a simple printable morning checklist so Mia can start getting dressed with less nagging.
+```
+
 **Codex:**
 ```text
 Please use the habit-and-learning-designer agent to create both a step-by-step teaching plan and a simple printable morning checklist so Mia can start getting dressed with less nagging.
@@ -483,6 +570,11 @@ Please use the habit-and-learning-designer agent to create both a step-by-step t
 - **What it can and cannot touch:** It writes **only** inside `coaching/guides/` and `coaching/practice/`. It never edits profiles or other folders.
 
 **Antigravity:**
+```text
+Please use the parent-educator specialist to help Alex and Sam create a neutral co-parent alignment sheet for bedtime transitions, then offer a 3-minute tag-team hand-off drill.
+```
+
+**Claude Code:**
 ```text
 Please use the parent-educator specialist to help Alex and Sam create a neutral co-parent alignment sheet for bedtime transitions, then offer a 3-minute tag-team hand-off drill.
 ```
@@ -519,6 +611,11 @@ Please use the parent-educator agent to help Alex and Sam create a neutral co-pa
 Please use the developmental-psychologist specialist to review Mia's latest teaching plan in coaching/teaching-plans/. Check that every expectation is truly realistic for her age and free of shaming or bribes.
 ```
 
+**Claude Code:**
+```text
+Please use the developmental-psychologist specialist to review Mia's latest teaching plan in coaching/teaching-plans/. Check that every expectation is truly realistic for her age and free of shaming or bribes.
+```
+
 **Codex:**
 ```text
 Please use the developmental-psychologist agent to review Mia's latest teaching plan in coaching/teaching-plans/. Check that every expectation is truly realistic for her age and free of shaming or bribes.
@@ -549,6 +646,26 @@ Sometimes you don't want to think about *what details* to type into the chat box
 - **When to use it:** When you want to quickly capture what just happened, how your child looked/felt, what you already tried, and what you need most—either right now (*rapid*) or afterward (*deep*).
 
 **Antigravity:**
+```text
+/situation-coach
+
+Mode: deep
+Child (optional if only one / default is active): Mia
+
+What just happened:
+Right after dinner I asked Mia to stop building Lego and put the pieces away. She threw a handful of bricks on the floor and shouted "No, I hate cleaning up!"
+
+My child's state right now:
+Tired, frustrated, upset at the abrupt stop.
+
+What I already tried (optional):
+I said "Stop throwing!" loudly and she cried harder.
+
+What I want most right now:
+Hold the boundary about throwing safely while giving me exact calm words and a plan so tomorrow's cleanup goes smoother.
+```
+
+**Claude Code:**
 ```text
 /situation-coach
 
@@ -628,6 +745,18 @@ Time available per day: 5–10 minutes right before bedtime story.
 Goal: Build a predictable, low-nagging room reset where Mia knows exactly what to do and gradually needs fewer reminders.
 ```
 
+**Claude Code:**
+```text
+/teach-child-skill
+
+Child (optional if only one / default is active): Mia
+Skill or habit to teach: Cleaning up her room
+Current starting point: Gets overwhelmed when I say "clean your room" and immediately walks away or plays with the toys instead.
+Environment / constraints: Bedroom has a shelf with open bins, books, a bed, and a laundry basket in the closet. No pictures on bins yet.
+Time available per day: 5–10 minutes right before bedtime story.
+Goal: Build a predictable, low-nagging room reset where Mia knows exactly what to do and gradually needs fewer reminders.
+```
+
 **Codex:**
 ```text
 $teach-child-skill
@@ -661,6 +790,24 @@ Goal: Build a predictable, low-nagging room reset where Mia knows exactly what t
 - **When to use it:** When your child brings up a big, tender, or tricky topic—like fear of the dark, being left out by a friend, disappointment, body safety, loss, or fairness—and you want just the right amount of honest detail for their age.
 
 **Antigravity:**
+```text
+/situation-coach
+
+Mode: deep
+Child (optional if only one / default is active): Mia
+Topic: Feeling left out by a friend at preschool
+What prompted this conversation: At pickup Mia said, "Sophie wouldn't let me play house today. Nobody likes me."
+Values or key facts I want to convey: Feelings matter, friendships can have bumpy days, and it's okay to ask a teacher or find another friend to play with.
+Concerns I have: I don't want to brush off her feelings with "Oh, I'm sure she still likes you!" or turn it into a big dramatic lecture.
+
+Please give me:
+1. Opening words matched to my child's developmental stage
+2. Short, honest explanations (and how much detail is enough)
+3. Possible follow-up questions my child might ask and calm answers
+4. Signs we should pause and revisit later
+```
+
+**Claude Code:**
 ```text
 /situation-coach
 
@@ -733,6 +880,17 @@ My hardest part (optional): I feel guilty when tears start and often say "okay, 
 Reading style: 5-minute deep guide with a fridge cheat-sheet and 1-week practice experiment.
 ```
 
+**Claude Code:**
+```text
+/parent-guide
+
+Child (optional if default is active, or write a future stage like "toddlerhood"): Mia
+Caregiver (optional): Alex
+Topic: Holding warm, firm boundaries without giving in
+My hardest part (optional): I feel guilty when tears start and often say "okay, five more minutes" just to keep the peace.
+Reading style: 5-minute deep guide with a fridge cheat-sheet and 1-week practice experiment.
+```
+
 **Codex:**
 ```text
 $parent-guide
@@ -764,6 +922,18 @@ Reading style: 5-minute deep guide with a fridge cheat-sheet and 1-week practice
 - **When to use it:** When you have 3–5 quiet minutes and want a guided role-play, a quick memory check on a saved guide, or a co-parent tag-team drill.
 
 **Antigravity:**
+```text
+/practice-parenting
+
+Child (optional if default is active): Mia
+Caregiver (optional): Alex
+Mode: role-play
+Topic or saved guide: Holding warm-firm boundaries
+Scenario to rehearse: Turning off the tablet right before dinner when Mia begs for "just one more episode" and starts crying.
+Rounds: 3
+```
+
+**Claude Code:**
 ```text
 /practice-parenting
 
@@ -818,6 +988,17 @@ Where we tend to get out of sync (neutral facts): One parent sometimes allows "f
 Goal: Agree on 2–3 core non-negotiables, where different styles are totally okay, and one calm tap-out phrase.
 ```
 
+**Claude Code:**
+```text
+/parent-guide
+
+Child (optional if default is active): Mia
+Caregiver: both of us (shared)
+Topic: Co-parent alignment on bedtime routine and screen cutoff
+Where we tend to get out of sync (neutral facts): One parent sometimes allows "five more minutes" when Mia cries while the other holds the exact timer, and we sometimes step in mid-tantrum.
+Goal: Agree on 2–3 core non-negotiables, where different styles are totally okay, and one calm tap-out phrase.
+```
+
 **Codex:**
 ```text
 $parent-guide
@@ -849,6 +1030,26 @@ Goal: Agree on 2–3 core non-negotiables, where different styles are totally ok
 - **When to use it:** At the end of a week, every couple of weeks, or around a birthday to celebrate small wins and fine-tune what isn't working yet.
 
 **Antigravity:**
+```text
+/progress-review
+
+Child (optional if only one / default is active): Mia
+Timeframe: past 2 weeks
+
+Wins (what went better):
+- Putting picture labels on the Lego bins helped Mia clean up twice with very little pushback.
+- Giving a 5-minute timer warning before leaving the park worked smoothly.
+
+Friction points (where we still get stuck):
+- Bedtime still takes 30 extra minutes whenever Mia is tired from preschool.
+
+Energy & context notes:
+- Mia skipped her quiet rest time twice this week.
+
+Please review my saved coaching notes for this child, highlight patterns, suggest 1–2 small evidence-based adjustments, and ask before updating the child profile notes.
+```
+
+**Claude Code:**
 ```text
 /progress-review
 

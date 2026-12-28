@@ -8,6 +8,10 @@ __pycache__/
 *.egg-info/
 .venv/
 
+# Claude Code local overrides
+CLAUDE.local.md
+.claude/settings.local.json
+
 # Optional privacy rules — uncomment before pushing personal family data
 # to any shared or public Git remote:
 profiles/*.md

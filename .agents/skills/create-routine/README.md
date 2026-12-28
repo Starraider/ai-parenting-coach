@@ -23,9 +23,10 @@ Turns chaotic transitions—mornings, bedtimes, after-school resets, or quick ro
 
 ## Installation
 
-Already included in this workspace at `.agents/skills/create-routine/` (with Codex metadata in `agents/openai.yaml` and an OpenCode command wrapper in `.opencode/commands/create-routine.md`).
+Already included in this workspace at `.agents/skills/create-routine/` (with a Claude Code wrapper in `.claude/skills/create-routine/SKILL.md`, Codex metadata in `agents/openai.yaml`, and an OpenCode command wrapper in `.opencode/commands/create-routine.md`).
 
 - **Antigravity:** `/create-routine` or ask for a step-by-step routine.
+- **Claude Code:** `/create-routine` or ask for a step-by-step routine.
 - **Codex:** `$create-routine` (or `/skills`).
 - **OpenCode:** `/create-routine` or automatic via the native `skill` tool.
 

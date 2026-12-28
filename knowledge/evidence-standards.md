@@ -68,4 +68,4 @@ When running [../workflows/06-scientific-currency-audit.md](../workflows/06-scie
 
 - Every Markdown file under `knowledge/` carries YAML frontmatter with `last_verified: "YYYY-MM-DD"` and `review_interval_months: 12`.
 - Run `python3 scripts/evidence_audit.py check` to surface overdue or missing metadata.
-- Run `python3 scripts/evidence_audit.py lint` to catch regressions back to blocklisted phrases across `knowledge/`, `.agents/`, `.codex/`, and `.opencode/`.
+- Run `python3 scripts/evidence_audit.py lint` to catch regressions back to blocklisted phrases across `knowledge/`, `.agents/`, `.codex/`, `.opencode/`, `.claude/`, and `CLAUDE.md`.

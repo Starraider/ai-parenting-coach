@@ -24,9 +24,10 @@ Turns individual coaching sessions into an evolving learning loop—spotting wha
 
 ## Installation
 
-Already included in this workspace at `.agents/skills/progress-review/` (with Codex metadata in `agents/openai.yaml` and an OpenCode command wrapper in `.opencode/commands/progress-review.md`).
+Already included in this workspace at `.agents/skills/progress-review/` (with a Claude Code wrapper in `.claude/skills/progress-review/SKILL.md`, Codex metadata in `agents/openai.yaml`, and an OpenCode command wrapper in `.opencode/commands/progress-review.md`).
 
 - **Antigravity:** `/progress-review` or ask to review recent coaching notes.
+- **Claude Code:** `/progress-review` or ask to review recent coaching notes.
 - **Codex:** `$progress-review` (or `/skills`).
 - **OpenCode:** `/progress-review` or automatic via the native `skill` tool.
 

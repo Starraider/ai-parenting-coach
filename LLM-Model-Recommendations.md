@@ -3,7 +3,7 @@ title: "LLM Model Recommendations for Psychological & Parenting Advice"
 last_verified: "2026-12-28"
 review_interval_months: 3
 next_review_date: "2027-03-28"
-scope: "Antigravity, OpenAI Codex, OpenCode"
+scope: "Antigravity, OpenAI Codex, OpenCode, Claude Code"
 ---
 
 # LLM Model Recommendations for Psychological & Parenting Advice
@@ -21,6 +21,7 @@ scope: "Antigravity, OpenAI Codex, OpenCode"
 | **Antigravity** | **`Claude Opus 5.5 (Thinking)`** *(or `Claude Opus 5.6` where rolled out; `High` thinking)* when third-party PAYG is enabled.<br>**`Gemini Neon (High)`** *(or `Gemini Carbon (High)` for multi-file case reviews)* as best included first-party pick. | **`Gemini Helium (High)`** *(included on all plans; fast for acute `/situation-coach` moments)*.<br>Paid Pro/Team alternative: **`Orchestrator (Neon + Helium)`**.<br>Third-party PAYG alternative: **`Claude Sonnet 5.5 (Thinking)`** (`Medium`, `$2/$10` API equivalent). | Third-party Claude models are **off by default** and require paid non-trial Pro/Ultra or admin-enabled Workspace PAYG prepaid AI credits (`Business Starter` / `Enterprise Starter` excluded). |
 | **OpenAI Codex** | **`gpt-6.3-astra`** (`$8.00 / $40.00` per 1M tokens API; included on higher Pro/Enterprise tiers). | **`gpt-6.2-sol`** (`$2.00 / $10.00` — 4× cheaper than Astra; included in ChatGPT Plus `$20/mo`).<br>Budget runner-up: **`gpt-6.1-terra`** (`$1.00 / $5.00`). | Codex only serves OpenAI GPT-6.x models natively. Avoid **`gpt-6-luna`** for sensitive acute psychological advice. |
 | **OpenCode** | **`anthropic/claude-opus-5-6`** (`$4.00 / $20.00` per 1M tokens — half the API cost of `gpt-6.3-astra`).<br>Co-leader / independent cross-auditor: **`openai/gpt-6.3-astra`** (`$8.00 / $40.00`). | **`anthropic/claude-sonnet-5-6`** (`$2.00 / $10.00`) or **`openai/gpt-6.2-sol`** (`$2.00 / $10.00`).<br>Ultra-budget: **`google/gemini-3.8-flash`** (`$0.75 / $3.75` intro through 2026-12-31; `$1.50 / $7.50` std 2027-01-01) or **`deepseek/deepseek-v4-pro`** (`~$0.44–$1.32 / $0.87–$3.96`). | Proprietary frontier models use **OpenCode Console** pay-as-you-go credits or BYOK API keys (excluded from flat-rate `$10/$40` OpenCode Go bundles). Avoid small (`<10B`) local Ollama models for psychological advice. |
+| **Claude Code** | **`opus`** (`claude-opus-5-6`, `$4.00 / $20.00` per 1M tokens API; included on Claude **Pro** `$20/mo`, **Max** `$100/mo`, and **Ultra** `$200/mo` with tier-scaled limits). *(Optional heavy-reasoning tier on Max/Ultra/API: `fable` / `claude-fable-5-2` at `$8/$40`, though `opus` has the strongest verified HealthBench Professional + EQ-Bench balance at half the API cost.)* | **`sonnet`** (`claude-sonnet-5-6`, `$2.00 / $10.00` per 1M tokens API; default everyday workhorse on Claude **Pro** `$17–$20/mo`, **Max**, **Ultra**, and API). | Claude Code requires a paid Claude plan (**Pro**, **Max**, or **Ultra**), an Anthropic Console API key, or enterprise AWS Bedrock / Google Cloud Vertex AI (excluded from Claude Free tier). Avoid **`haiku`** (`claude-haiku-5-5`) for nuanced acute coaching or safety audits. |
 
 ---
 
@@ -219,6 +220,41 @@ OpenCode is a **BYOM (Bring Your Own Model)** open-source agent supporting 75–
 
 ---
 
+### 4. Claude Code
+
+#### Available Models & Plan Access
+Claude Code uses Anthropic's Claude 5.x model family via model aliases (`opus`, `sonnet`, `haiku`, `fable`, `best`, `default`), optional extended-context modifiers (e.g., `sonnet[1m]`, `opus[1m]`), or explicit model IDs (`claude-opus-5-6`, `claude-sonnet-5-6`):
+- **Claude Pro (`$17/mo` annual / `$20/mo` monthly):** Includes Claude Code with a shared rolling usage window across Claude web/desktop/mobile and terminal sessions.
+- **Claude Max (`$100/mo`):** **5× Pro** usage limits, priority peak access, `fable` access (up to half your weekly limit), and **`$100/mo` in API credits**.
+- **Claude Ultra (`$200/mo`):** **10× Pro** weekly usage, no 5-hour rolling limit (verified accounts), and **`$200/mo` in API credits**.
+- **API & Enterprise Cloud:** Anthropic Console pay-as-you-go API keys, **AWS Bedrock**, and **Google Cloud Vertex AI**. *(Claude Free tier does **not** include Claude Code.)*
+
+#### Suggestion 1 — Best Model for Psychological Advice
+- **`opus`** (`claude-opus-5-6`, `$4.00 / $20.00` per 1M API tokens) — **#1 raw score on HealthBench Professional** (`~76.7%`), warm and natural coaching scripts, strong anti-sycophancy and faux-intimacy boundaries, and half the API cost of `claude-fable-5-2` (`$8/$40`).
+- **Quick CLI usage:**
+  ```bash
+  claude --model opus
+  ```
+  *(Switch interactively mid-session with `/model`.)*
+- Consider setting `model: opus` in `.claude/agents/developmental-psychologist.md` frontmatter for automatic flagship auditing while keeping everyday coaching on `sonnet`. *(Keep the repo default `inherit` so users stay free to choose their plan and model.)*
+
+#### Suggestion 2 — Best Price-Performance Model
+- **`sonnet`** (`claude-sonnet-5-6`, `$2.00 / $10.00` per 1M API tokens) — best balance of empathetic coaching voice, clinical safety, speed, and quota efficiency for everyday `/situation-coach`, `/teach-child-skill`, `/create-routine`, and `/parent-guide` sessions.
+- **Example `.claude/settings.local.json` (or `~/.claude/settings.json`) snippet:**
+  ```json
+  {
+    "$schema": "https://json.schemastore.org/claude-code-settings.json",
+    "model": "sonnet"
+  }
+  ```
+
+#### What to Avoid / Practical Tips
+- **Avoid `haiku`** (`claude-haiku-5-5`) for acute `/situation-coach` guidance, difficult conversations, co-parent alignment, or `developmental-psychologist` safety audits—reserve it strictly for lightweight routing or housekeeping.
+- On **Claude Pro**, remember terminal coaching shares your rolling 5-hour and weekly quota with Claude web/desktop chat; run day-to-day drafts on `sonnet` and switch to `opus` for high-stakes coaching or scientific audits.
+- Keep `"model"` unset in shared `.claude/settings.json` so individual families can pick `sonnet`, `opus`, or cloud-provider model IDs in `.claude/settings.local.json`.
+
+---
+
 ## Safety Caveats, Assumptions & Open Questions
 
 - **Not clinical care:** This system provides evidence-based educational parenting coaching only. Always follow [knowledge/safety-and-boundaries.md](knowledge/safety-and-boundaries.md) and escalate self-harm, abuse, severe regression, clinical impairment, or acute caregiver crisis to licensed professionals or emergency services.
@@ -245,6 +281,7 @@ This file carries `review_interval_months: 3` (quarterly cadence) and is monitor
    Exits `0` when current (or `due_soon` within 30 days) and `1` when overdue or missing frontmatter.
 2. **Run a guided web-researched refresh:**
    - **Antigravity:** `/update-llm-recommendations`
+   - **Claude Code:** `/update-llm-recommendations`
    - **Codex:** `$update-llm-recommendations`
    - **OpenCode:** `/update-llm-recommendations`
    Follows [.agents/skills/update-llm-recommendations/SKILL.md](.agents/skills/update-llm-recommendations/SKILL.md) and [workflows/07-llm-model-recommendations-refresh.md](workflows/07-llm-model-recommendations-refresh.md).
@@ -255,7 +292,7 @@ This file carries `review_interval_months: 3` (quarterly cadence) and is monitor
 ## Primary Sources & References (Accessed 2026-12-28)
 
 - **OpenAI — MentalHealthBench & API / Codex docs:** `https://openai.com` (MentalHealthBench publication, Sept 23, 2026; GPT-6.x model docs & API pricing; Codex CLI model support & `config.toml`).
-- **Anthropic — Claude 5.5 / 5.6 model IDs, system cards & pricing:** `https://www.anthropic.com` / `https://claude.com` (pricing per MTok, alignment/sycophancy/overcaution evaluations).
+- **Anthropic — Claude 5.5 / 5.6 model IDs, system cards, pricing & Claude Code docs:** `https://www.anthropic.com` / `https://claude.com/pricing`, `https://code.claude.com/docs/en/model-config`, `https://code.claude.com/docs/en/sub-agents`, `https://code.claude.com/docs/en/skills`.
 - **Google Antigravity — Live docs & releases:**
   - Models & thinking levels: `https://antigravity.google/docs/models.md`
   - Plans, quotas & third-party PAYG: `https://antigravity.google/docs/plans.md`
@@ -273,4 +310,5 @@ This file carries `review_interval_months: 3` (quarterly cadence) and is monitor
 
 ## Changelog
 
+- **2026-12-28:** Added **Claude Code** as the fourth supported harness with two-tier picks (`opus` / `claude-opus-5-6` and `sonnet` / `claude-sonnet-5-6`), plan access (Pro/Max/Ultra/API/Bedrock/Vertex), and `.claude/settings.local.json` configuration notes.
 - **2026-12-28:** Initial verified baseline covering MentalHealthBench, HealthBench Professional, EQ-Bench 3/4, Spiral-Bench v1.2, Syco-Bench/SycoEval, PsychCounsel-Bench, Dec 2026 API pricing, and two-tier recommendations for Antigravity, OpenAI Codex, and OpenCode. Next scheduled review: `2027-03-28`.

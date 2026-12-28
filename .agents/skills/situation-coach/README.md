@@ -23,9 +23,10 @@ Turns stressful or recurring parenting moments into calm, ready-to-say scripts a
 
 ## Installation
 
-Already included in this workspace at `.agents/skills/situation-coach/` (with Codex metadata in `agents/openai.yaml` and an OpenCode command wrapper in `.opencode/commands/situation-coach.md`).
+Already included in this workspace at `.agents/skills/situation-coach/` (with a Claude Code wrapper in `.claude/skills/situation-coach/SKILL.md`, Codex metadata in `agents/openai.yaml`, and an OpenCode command wrapper in `.opencode/commands/situation-coach.md`).
 
 - **Antigravity:** `/situation-coach` or describe a parenting moment directly.
+- **Claude Code:** `/situation-coach` or describe a parenting moment directly.
 - **Codex:** `$situation-coach` (or `/skills`).
 - **OpenCode:** `/situation-coach` or automatic via the native `skill` tool.
 

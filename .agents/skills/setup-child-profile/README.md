@@ -24,9 +24,10 @@ Eliminates repeating your child's age and gender in every parenting prompt by st
 
 ## Installation
 
-Already included in this workspace at `.agents/skills/setup-child-profile/` (with Codex metadata in `agents/openai.yaml` and an OpenCode command wrapper in `.opencode/commands/setup-child-profile.md`).
+Already included in this workspace at `.agents/skills/setup-child-profile/` (with a Claude Code wrapper in `.claude/skills/setup-child-profile/SKILL.md`, Codex metadata in `agents/openai.yaml`, and an OpenCode command wrapper in `.opencode/commands/setup-child-profile.md`).
 
 - **Antigravity:** `/setup-child-profile` or automatic when no profile exists.
+- **Claude Code:** `/setup-child-profile` or automatic when no profile exists.
 - **Codex:** `$setup-child-profile` (or `/skills`).
 - **OpenCode:** `/setup-child-profile` or automatic via the native `skill` tool.
 

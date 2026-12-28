@@ -1,6 +1,23 @@
 # AI Parenting Coach
 
-An evidence-based, local-first AI parenting coach system that works natively with **Antigravity**, **Codex**, and **OpenCode** while keeping a single source of truth in `AGENTS.md`, `knowledge/`, and `.agents/skills/`. It stores your child's profile once—age/birth month and gender—and automatically tailors every response script, teaching plan, routine, and review to their current developmental stage using established developmental psychology.
+AI Parenting Coach is a personal, science-based parenting assistant that runs on your own computer in **Antigravity**, **Claude Code**, **Codex**, or **OpenCode**. It was programmed by a stepfather who was looking for practical help for his five-year-old stepson, and it is designed for any parent or caregiver who wants reliable, age-appropriate guidance from infancy through the teen years.
+
+Raising a child means learning as a parent, too. Alongside concrete help for everyday situations with your child, this system helps you strengthen your own parenting skills. If you have trouble setting clear boundaries and sticking to them, lose your patience when you are tired, or want to understand why a difficult phase keeps repeating, you can use it to learn core parenting principles and practice calmer responses before the next stressful moment hits.
+
+### What it helps you do
+
+- **Handle hard moments with realistic words.** Get clear scripts you can actually use during meltdowns, bedtime battles, sibling arguments, or screen-time pushback, plus practical ways to repair things afterward if a situation went badly.
+- **Teach habits and daily routines.** Turn recurring friction like tidying a room, brushing teeth, or homework into step-by-step teaching plans and printable checklists sized to what your child can realistically manage at their current age.
+- **Grow your own skills as a parent.** Read tailored parenting guides and previews of upcoming developmental stages, or run short 3 to 5 minute role-play drills while everyone is calm. Rehearsing how to hold a firm, kind boundary in advance makes it much easier to follow through when things get tense.
+- **Keep track of progress and stay aligned.** Review what has been working as your child grows. You can also record your own parenting strengths, growth areas, triggers, and shared family agreements so solo parents and co-parents stay consistent without blame or side-taking.
+
+### What makes it different
+
+You only have to enter your child's profile once. On every session after that, the coach calculates their exact age automatically, adapts its advice and language to their current developmental stage, and lets you know when a new stage is coming up.
+
+All recommendations draw on peer-reviewed developmental psychology, avoiding outdated pop-psychology myths, shaming, fear-based tactics, and unrealistic expectations. A built-in review step also checks advice for age appropriateness, empathy, caregiver neutrality, and clear safety boundaries.
+
+Everything you create stays saved as readable files on your own computer. You can print a routine for the fridge, revisit notes from earlier months, and keep your family's information private without signing up for a separate parenting app or locking yourself into one AI model.
 
 > [!WARNING]
 > **Important Disclaimer — Use Entirely at Your Own Risk**
@@ -12,11 +29,13 @@ An evidence-based, local-first AI parenting coach system that works natively wit
 | Client | Rules | Skill / Command Invocation | Specialist Subagents | Project Config |
 | --- | --- | --- | --- | --- |
 | **Antigravity** | `AGENTS.md` | `/<name>` or automatic (`.agents/skills/`) | `.agents/agents/<name>/agent.md` | Auto-discovered |
+| **Claude Code** | `CLAUDE.md` (`@AGENTS.md`) | `/<name>` or automatic (`.claude/skills/` → `.agents/skills/`) | `.claude/agents/<name>.md` | `.claude/settings.json` |
 | **Codex** | `AGENTS.md` | `$<name>`, `/skills`, or automatic (`.agents/skills/` + `agents/openai.yaml`) | `.codex/agents/<name>.toml` | Auto-discovered |
 | **OpenCode** | `AGENTS.md` | `/<name>` (`.opencode/commands/`) or native `skill` tool (`.agents/skills/`) | `@<name>` (`.opencode/agents/<name>.md`) | `opencode.json` |
 
 Verification checks:
 - **Antigravity:** Open the workspace and inspect skills/agents, or ask "Summarize active project instructions."
+- **Claude Code:** Run `claude -p "Summarize the active project instructions."` or inspect `/skills` and `/agents` in `claude`.
 - **Codex:** Run `codex --ask-for-approval never "Summarize the current instructions."` or open `/skills`.
 - **OpenCode:** Run `opencode debug config` and `opencode debug agents` from the repository root.
 
@@ -41,7 +60,8 @@ Verification checks:
 ```text
 ai-parenting-coach/
 ├── AGENTS.md                        # Always-on workspace rules (Profile-First, scientific & safety standards)
-├── LLM-Model-Recommendations.md     # Quarterly LLM picks (quality & price-performance) for Antigravity, Codex & OpenCode
+├── CLAUDE.md                        # Claude Code entry point (imports @AGENTS.md)
+├── LLM-Model-Recommendations.md     # Quarterly LLM picks (quality & price-performance) for all 4 clients
 ├── LICENSE.md                       # Source-available non-commercial license (PolyForm-Noncommercial-1.0.0)
 ├── README.md                        # This overview and quick-start guide
 ├── .gitignore                       # Standard ignores + optional privacy rules for personal notes
@@ -87,7 +107,7 @@ ai-parenting-coach/
 │   └── 07-llm-model-recommendations-refresh.md
 ├── opencode.json                    # Project-level OpenCode config (enables skill permissions)
 ├── .agents/
-│   ├── skills/                      # Canonical portable Agent Skills (shared by all 3 clients)
+│   ├── skills/                      # Canonical portable Agent Skills (shared by all 4 clients)
 │   │   ├── setup-child-profile/     #   includes SKILL.md, README.md, agents/openai.yaml, references/
 │   │   ├── setup-caregiver-profile/
 │   │   ├── situation-coach/
@@ -102,6 +122,23 @@ ai-parenting-coach/
 │       ├── situation-response-coach/
 │       ├── habit-and-learning-designer/
 │       └── parent-educator/
+├── .claude/
+│   ├── settings.json                # Shared Claude Code permissions for scripts and skills
+│   ├── agents/                      # Claude Code custom subagents (*.md with tool rules)
+│   │   ├── developmental-psychologist.md
+│   │   ├── situation-response-coach.md
+│   │   ├── habit-and-learning-designer.md
+│   │   └── parent-educator.md
+│   └── skills/                      # Claude Code thin /<name> wrappers delegating to .agents/skills/
+│       ├── setup-child-profile/
+│       ├── setup-caregiver-profile/
+│       ├── situation-coach/
+│       ├── teach-child-skill/
+│       ├── create-routine/
+│       ├── parent-guide/
+│       ├── practice-parenting/
+│       ├── progress-review/
+│       └── update-llm-recommendations/
 ├── .codex/
 │   └── agents/                      # Codex custom subagents (*.toml)
 │       ├── developmental-psychologist.toml
@@ -128,9 +165,10 @@ ai-parenting-coach/
 
 ## Why Executable Workflows Live in `.agents/skills/`
 
-Keeping the canonical coaching procedures in `.agents/skills/<name>/SKILL.md` ensures zero duplicated logic across all three tools:
+Keeping the canonical coaching procedures in `.agents/skills/<name>/SKILL.md` ensures zero duplicated logic across all four tools:
 
 - **Antigravity:** Replaces deprecated `.agents/workflows/*.md` with first-class `/<name>` slash commands and automatic discovery.
+- **Claude Code:** Loads thin Markdown wrapper files in `.claude/skills/<name>/SKILL.md` (cross-platform, no symlinks) that delegate directly to `.agents/skills/<name>/SKILL.md` for `/<name>` and automatic skill discovery.
 - **Codex:** Loads `.agents/skills/` natively (`$<name>` / `/skills`) with `agents/openai.yaml` metadata.
 - **OpenCode:** Loads `.agents/skills/` through the native `skill` tool and exposes `/<name>` commands via thin wrappers in `.opencode/commands/`.
 
@@ -138,14 +176,14 @@ The `workflows/` directory holds human-readable, end-to-end playbooks showing ho
 
 ## Specialized Agents
 
-Each specialist exists natively in all three clients with identical responsibilities and least-privilege write boundaries:
+Each specialist exists natively in all four clients with identical responsibilities and least-privilege write boundaries:
 
 | Agent | Role | Access | Definitions |
 | --- | --- | --- | --- |
-| `developmental-psychologist` | Audits coaching drafts, parent guides, practice feedback, and co-parent neutrality across 8 checks: age appropriateness, evidence alignment, harm/anti-patterns, gender/bias, safety/scope, co-parent neutrality, scientific currency/anti-neuromyths, and cross-framework consistency | Read-only | [Antigravity](.agents/agents/developmental-psychologist/agent.md) · [Codex](.codex/agents/developmental-psychologist.toml) · [OpenCode](.opencode/agents/developmental-psychologist.md) |
-| `situation-response-coach` | Handles acute and recurring parenting situations with scripts and repair steps | Writes only to `coaching/situations/` | [Antigravity](.agents/agents/situation-response-coach/agent.md) · [Codex](.codex/agents/situation-response-coach.toml) · [OpenCode](.opencode/agents/situation-response-coach.md) |
-| `habit-and-learning-designer` | Designs scaffolded skill-teaching plans and daily/task routines | Writes only to `coaching/teaching-plans/` and `coaching/routines/` | [Antigravity](.agents/agents/habit-and-learning-designer/agent.md) · [Codex](.codex/agents/habit-and-learning-designer.toml) · [OpenCode](.opencode/agents/habit-and-learning-designer.md) |
-| `parent-educator` | Creates tailored parent learning guides, stage primers, co-parent alignment guides, and short calm-moment practice drills | Writes only to `coaching/guides/` and `coaching/practice/` | [Antigravity](.agents/agents/parent-educator/agent.md) · [Codex](.codex/agents/parent-educator.toml) · [OpenCode](.opencode/agents/parent-educator.md) |
+| `developmental-psychologist` | Audits coaching drafts, parent guides, practice feedback, and co-parent neutrality across 8 checks: age appropriateness, evidence alignment, harm/anti-patterns, gender/bias, safety/scope, co-parent neutrality, scientific currency/anti-neuromyths, and cross-framework consistency | Read-only | [Antigravity](.agents/agents/developmental-psychologist/agent.md) · [Claude Code](.claude/agents/developmental-psychologist.md) · [Codex](.codex/agents/developmental-psychologist.toml) · [OpenCode](.opencode/agents/developmental-psychologist.md) |
+| `situation-response-coach` | Handles acute and recurring parenting situations with scripts and repair steps | Writes only to `coaching/situations/` | [Antigravity](.agents/agents/situation-response-coach/agent.md) · [Claude Code](.claude/agents/situation-response-coach.md) · [Codex](.codex/agents/situation-response-coach.toml) · [OpenCode](.opencode/agents/situation-response-coach.md) |
+| `habit-and-learning-designer` | Designs scaffolded skill-teaching plans and daily/task routines | Writes only to `coaching/teaching-plans/` and `coaching/routines/` | [Antigravity](.agents/agents/habit-and-learning-designer/agent.md) · [Claude Code](.claude/agents/habit-and-learning-designer.md) · [Codex](.codex/agents/habit-and-learning-designer.toml) · [OpenCode](.opencode/agents/habit-and-learning-designer.md) |
+| `parent-educator` | Creates tailored parent learning guides, stage primers, co-parent alignment guides, and short calm-moment practice drills | Writes only to `coaching/guides/` and `coaching/practice/` | [Antigravity](.agents/agents/parent-educator/agent.md) · [Claude Code](.claude/agents/parent-educator.md) · [Codex](.codex/agents/parent-educator.toml) · [OpenCode](.opencode/agents/parent-educator.md) |
 
 ## Scientific Basis and Safety
 

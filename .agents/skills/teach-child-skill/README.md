@@ -23,9 +23,10 @@ Breaks overwhelming expectations—like cleaning up a room, getting ready for sc
 
 ## Installation
 
-Already included in this workspace at `.agents/skills/teach-child-skill/` (with Codex metadata in `agents/openai.yaml` and an OpenCode command wrapper in `.opencode/commands/teach-child-skill.md`).
+Already included in this workspace at `.agents/skills/teach-child-skill/` (with a Claude Code wrapper in `.claude/skills/teach-child-skill/SKILL.md`, Codex metadata in `agents/openai.yaml`, and an OpenCode command wrapper in `.opencode/commands/teach-child-skill.md`).
 
 - **Antigravity:** `/teach-child-skill` or ask how to teach a habit.
+- **Claude Code:** `/teach-child-skill` or ask how to teach a habit.
 - **Codex:** `$teach-child-skill` (or `/skills`).
 - **OpenCode:** `/teach-child-skill` or automatic via the native `skill` tool.
 

@@ -1,5 +1,5 @@
 ---
-description: Check staleness and refresh LLM-Model-Recommendations.md across Antigravity, Codex, and OpenCode.
+description: Check staleness and refresh LLM-Model-Recommendations.md across Antigravity, Claude Code, Codex, and OpenCode.
 ---
 
 Follow the canonical skill instructions in `.agents/skills/update-llm-recommendations/SKILL.md`.

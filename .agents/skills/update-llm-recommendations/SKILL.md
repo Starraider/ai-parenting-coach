@@ -1,12 +1,12 @@
 ---
 name: update-llm-recommendations
-description: Use when checking whether LLM-Model-Recommendations.md is stale or performing a quarterly (or on-demand) web-researched refresh of recommended LLM models for psychological and parenting advice across Antigravity, Codex, and OpenCode.
+description: Use when checking whether LLM-Model-Recommendations.md is stale or performing a quarterly (or on-demand) web-researched refresh of recommended LLM models for psychological and parenting advice across Antigravity, Claude Code, Codex, and OpenCode.
 license: CC-BY-4.0
 ---
 
 # Update LLM Model Recommendations
 
-Keep `LLM-Model-Recommendations.md` current with live psychological/clinical safety benchmarks, API pricing, and model availability across **Antigravity**, **OpenAI Codex**, and **OpenCode**.
+Keep `LLM-Model-Recommendations.md` current with live psychological/clinical safety benchmarks, API pricing, and model availability across **Antigravity**, **Claude Code**, **OpenAI Codex**, and **OpenCode**.
 
 ## Steps
 
@@ -35,11 +35,12 @@ Keep `LLM-Model-Recommendations.md` current with live psychological/clinical saf
      - **Antigravity:** `https://antigravity.google/docs/models.md`, `https://antigravity.google/docs/plans.md`, `https://antigravity.google/docs/workspace.md`, `https://antigravity.google/api/releases.json`
      - **OpenAI Codex:** Official OpenAI Codex CLI model docs, `config.toml` schema, and OpenAI API pricing
      - **OpenCode:** `https://opencode.ai/docs/models`, `https://opencode.ai/docs/providers`, `https://models.dev`, Console vs. Go pricing
+     - **Claude Code:** `https://code.claude.com/docs/en/model-config`, `https://code.claude.com/docs/en/sub-agents`, `https://code.claude.com/docs/en/skills`, `https://claude.com/pricing` (Pro/Max/Ultra/API/Bedrock/Vertex)
      - **Provider rate cards:** Anthropic, OpenAI, Google Gemini API, and DeepSeek official pricing pages
 
 4. **Synthesize updated recommendations.**
    Separate **directly supported facts** (benchmark scores, exact model IDs, plan gates, published token prices) from **editorial recommendations**:
-   - Ensure every harness (**Antigravity**, **Codex**, **OpenCode**) has two explicit picks:
+   - Ensure every harness (**Antigravity**, **Claude Code**, **Codex**, **OpenCode**) has two explicit picks:
      1. **Best for Psychological Advice** (plus best included first-party fallback where third-party PAYG applies).
      2. **Best Price-Performance** (plus ultra-budget / caution notes where relevant).
    - Explicitly flag vendor/self-benchmark bias, judge inflation, and models to avoid for sensitive psychological advice (e.g., ultra-light extraction tiers or `<10B` local models).

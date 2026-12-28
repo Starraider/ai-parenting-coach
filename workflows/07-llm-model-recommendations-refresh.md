@@ -1,6 +1,6 @@
 # Workflow 07: Quarterly LLM Model Recommendations Refresh
 
-**Goal:** Keep [../LLM-Model-Recommendations.md](../LLM-Model-Recommendations.md) accurate and current across **Antigravity**, **OpenAI Codex**, and **OpenCode** so families and maintainers always select safe, high-empathy, anti-sycophantic models—plus the best price-performance tier—for psychological and parenting coaching.
+**Goal:** Keep [../LLM-Model-Recommendations.md](../LLM-Model-Recommendations.md) accurate and current across **Antigravity**, **Claude Code**, **OpenAI Codex**, and **OpenCode** so families and maintainers always select safe, high-empathy, anti-sycophantic models—plus the best price-performance tier—for psychological and parenting coaching.
 
 ## Trigger
 
@@ -17,6 +17,7 @@
 
 2. **Run the refresh skill in your preferred client:**
    - **Antigravity:** `/update-llm-recommendations`
+   - **Claude Code:** `/update-llm-recommendations`
    - **Codex:** `$update-llm-recommendations`
    - **OpenCode:** `/update-llm-recommendations`
 
@@ -42,6 +43,7 @@ Choose whichever reminder mechanism fits your setup:
   ```
   *(Exits `1` if overdue or missing metadata—plug directly into CI, macOS launchd, or email alerts.)*
 - **Non-interactive CLI reminder/run:**
+  - **Claude Code:** `claude -p "Run /update-llm-recommendations if LLM-Model-Recommendations.md is due or overdue."`
   - **Codex:** `codex exec "Run the update-llm-recommendations skill if LLM-Model-Recommendations.md is due or overdue."`
   - **OpenCode:** `opencode run "Run /update-llm-recommendations if LLM-Model-Recommendations.md is due or overdue."`
 
@@ -49,4 +51,4 @@ Choose whichever reminder mechanism fits your setup:
 
 - `LLM-Model-Recommendations.md` passes `python3 scripts/evidence_audit.py check --only-model-guide` as `current` with `next_review_date` set 3 months ahead.
 - `python3 scripts/evidence_audit.py check && python3 scripts/evidence_audit.py lint` both exit `0`.
-- Both recommendation tiers (*Best for Psychological Advice* and *Best Price-Performance*) are current for Antigravity, Codex, and OpenCode, with verified URLs and a dated `Changelog` entry.
+- Both recommendation tiers (*Best for Psychological Advice* and *Best Price-Performance*) are current for Antigravity, Claude Code, Codex, and OpenCode, with verified URLs and a dated `Changelog` entry.

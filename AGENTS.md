@@ -56,13 +56,17 @@ Include YAML frontmatter recording `child_id`, `child_age_at_time`, `development
 | `scripts/child_profile.py` | Deterministic CLI to create, list, show, and switch child profiles with dynamic age/stage & transition countdown |
 | `scripts/caregiver_profile.py` | Non-blocking CLI to manage optional caregiver profiles and shared `family-agreements.md` |
 | `scripts/evidence_audit.py` | Deterministic CLI to check `knowledge/` and `LLM-Model-Recommendations.md` verification freshness and lint for blocklisted superseded/pop-science claims |
-| `LLM-Model-Recommendations.md` | Quarterly-refreshed model selection guide (best psychological advice & price-performance) for Antigravity, Codex, and OpenCode |
+| `LLM-Model-Recommendations.md` | Quarterly-refreshed model selection guide (best psychological advice & price-performance) for Antigravity, Claude Code, Codex, and OpenCode |
 | `knowledge/` | Shared developmental stages, scientific frameworks, evidence standards & anti-neuromyth blocklist, safety boundaries, and `parent-learning/` evergreen guides |
 | `coaching/` | Generated Markdown coaching outputs (`situations/`, `teaching-plans/`, `routines/`, `guides/`, `practice/`, `reviews/`) |
 | `prompts/` | Ready-to-paste structured prompt templates |
 | `workflows/` | End-to-end human-readable parenting workflow playbooks (including annual scientific currency audit) |
-| `.agents/skills/` | Canonical portable Agent Skills (Antigravity `/name`, Codex `$name`, OpenCode `skill` tool) |
+| `.agents/skills/` | Canonical portable Agent Skills (Antigravity `/name`, Claude Code `/name` via `.claude/skills/`, Codex `$name`, OpenCode `skill` tool) |
 | `.agents/agents/` | Specialized Antigravity custom subagents (`agent.md`) |
+| `CLAUDE.md` | Claude Code project instructions importing `@AGENTS.md` |
+| `.claude/skills/` | Claude Code thin skill wrappers (`/<name>/SKILL.md`) delegating to `.agents/skills/` |
+| `.claude/agents/` | Specialized Claude Code custom subagents (`*.md` with least-privilege tool rules) |
+| `.claude/settings.json` | Project-level Claude Code permissions for read-only scripts and workspace skills |
 | `.codex/agents/` | Specialized Codex custom subagents (`*.toml`) |
 | `.opencode/agents/` | Specialized OpenCode custom subagents (`*.md` with least-privilege permissions) |
 | `.opencode/commands/` | OpenCode slash-command wrappers (`/<name>`) delegating to `.agents/skills/` |
@@ -71,6 +75,7 @@ Include YAML frontmatter recording `child_id`, `child_age_at_time`, `development
 ### Executable Skills and Client Invocation
 
 - **Antigravity:** `/setup-child-profile`, `/setup-caregiver-profile`, `/situation-coach`, `/teach-child-skill`, `/create-routine`, `/parent-guide`, `/practice-parenting`, `/progress-review`, `/update-llm-recommendations` (plus subagents in `.agents/agents/`).
+- **Claude Code:** `/setup-child-profile`, `/setup-caregiver-profile`, `/situation-coach`, `/teach-child-skill`, `/create-routine`, `/parent-guide`, `/practice-parenting`, `/progress-review`, `/update-llm-recommendations` (via `.claude/skills/` or automatic discovery), subagents in `.claude/agents/`, and rules via `CLAUDE.md` importing `@AGENTS.md`.
 - **Codex:** `$setup-child-profile`, `$setup-caregiver-profile`, `$situation-coach`, `$teach-child-skill`, `$create-routine`, `$parent-guide`, `$practice-parenting`, `$progress-review`, `$update-llm-recommendations` (or `/skills`), plus subagents in `.codex/agents/`.
 - **OpenCode:** `/setup-child-profile`, `/setup-caregiver-profile`, `/situation-coach`, `/teach-child-skill`, `/create-routine`, `/parent-guide`, `/practice-parenting`, `/progress-review`, `/update-llm-recommendations` (via `.opencode/commands/`), native `skill` tool (`.agents/skills/`), and `@<agent-name>` subagents in `.opencode/agents/`.
 
@@ -83,7 +88,7 @@ Skill roles:
 - `parent-guide` — Generate printable general parenting guides, stage-ahead primers, and co-parent alignment guides.
 - `practice-parenting` — Run short 3–5 minute role-plays, spaced refreshers, or co-parent tag-team drills.
 - `progress-review` — Review coaching notes, track age transitions, check overdue guides, and refine strategies.
-- `update-llm-recommendations` — Check staleness and refresh `LLM-Model-Recommendations.md` quarterly across Antigravity, Codex, and OpenCode.
+- `update-llm-recommendations` — Check staleness and refresh `LLM-Model-Recommendations.md` quarterly across Antigravity, Claude Code, Codex, and OpenCode.
 
 ### Profile CLIs
 
