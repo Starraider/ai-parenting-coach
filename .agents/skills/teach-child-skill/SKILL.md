@@ -24,11 +24,11 @@ Create a scientifically grounded, ZPD-calibrated teaching plan that guides a chi
    Completion: goal matches the child's current Zone of Proximal Development (ZPD).
 
 3. **Design the scaffolded plan.**
-   Follow [references/scaffolding-guide.md](references/scaffolding-guide.md) and [../../../knowledge/scientific-frameworks.md](../../../knowledge/scientific-frameworks.md) (Vygotsky ZPD, SDT autonomy support, labeled process praise, modeling):
+   Follow [references/scaffolding-guide.md](references/scaffolding-guide.md), [../../../knowledge/scientific-frameworks.md](../../../knowledge/scientific-frameworks.md), and [../../../knowledge/evidence-standards.md](../../../knowledge/evidence-standards.md) (Vygotsky ZPD, SDT autonomy support & nuanced reinforcement, specific behavioral & strategy praise, modeling):
    - **Environment setup:** remove friction before teaching (clear homes, labels, step size, timer).
    - **4 gradual-release phases:** `I do (Model)` → `We do (Co-do)` → `You do with cues` → `Independent / age-appropriate maintenance`.
-   - **Exact parent scripts:** short, supportive invitations and labeled process praise.
-   - **Intrinsic motivation focus:** avoid relying on transactional bribes/threats; explain how autonomy and competence sustain the habit.
+   - **Exact parent scripts:** short, supportive invitations and specific behavioral/strategy praise.
+   - **Motivation & nuanced reinforcement:** avoid reactive mid-resistance bribes, threats, or payoffs on already-enjoyable hobbies; explain how autonomy and competence sustain habits, and note when planned, short-term, faded reinforcement may selectively support mundane chores or EF/ADHD needs.
    - **Common setbacks & recovery:** what to do when the child resists, gets distracted, or regresses when tired.
 
 4. **Save the teaching plan.**

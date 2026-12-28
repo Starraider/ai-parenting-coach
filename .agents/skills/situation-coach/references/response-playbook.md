@@ -1,6 +1,6 @@
 # Situation Response Playbook
 
-Use this sequence to craft responses aligned with Authoritative Parenting, Co-Regulation, Gottman Emotion Coaching, and Collaborative & Proactive Solutions in [../../../../knowledge/scientific-frameworks.md](../../../../knowledge/scientific-frameworks.md).
+Use this sequence to craft responses aligned with Authoritative Parenting, Co-Regulation, Emotion Coaching, Behavioral Parent Training (BPT), and Collaborative & Proactive Solutions in [../../../../knowledge/scientific-frameworks.md](../../../../knowledge/scientific-frameworks.md), following [../../../../knowledge/evidence-standards.md](../../../../knowledge/evidence-standards.md).
 
 ## Mode Selection
 
@@ -28,7 +28,7 @@ Use this sequence to craft responses aligned with Authoritative Parenting, Co-Re
 
 Always explain briefly why these backfire when relevant:
 
-- Long verbal reasoning mid-meltdown (prefrontal cortex is temporarily offline).
+- Long verbal reasoning mid-meltdown (acute high arousal sharply limits working memory and verbal reasoning).
 - Asking "Why did you do that?" (triggers shame or defensiveness; young children rarely know why).
 - Threats, ultimatums, or fear-based compliance (teaches avoidance, not skill).
 - Public correction in front of siblings or peers (especially damaging for 10+ years).

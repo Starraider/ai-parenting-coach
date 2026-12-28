@@ -21,11 +21,12 @@ Before giving parenting advice, scripts, teaching plans, routines, or reviews:
 
 ## Scientific and Age-Tailoring Standard
 
-- Ground every recommendation in [knowledge/developmental-stages.md](knowledge/developmental-stages.md) and [knowledge/scientific-frameworks.md](knowledge/scientific-frameworks.md).
-- Name the developmental stage and briefly explain the scientific rationale behind each recommendation.
+- Ground every recommendation in [knowledge/developmental-stages.md](knowledge/developmental-stages.md), [knowledge/scientific-frameworks.md](knowledge/scientific-frameworks.md), and [knowledge/evidence-standards.md](knowledge/evidence-standards.md).
+- Respect each framework's **Evidence Tier** (`Tier 1`–`Tier 3`) and explicit **Boundary Conditions**; never cite superseded theories or neuromyths on the `knowledge/evidence-standards.md` blocklist.
+- Explain *why* a strategy works using observable behavioral and cognitive mechanisms (arousal load, working memory, predictability, contingent reinforcement, relationship safety) rather than speculative brain-region storytelling.
 - Tailor expectations, language complexity, step counts, and co-regulation strategies to the child's computed current age from `birth_date` (never rely on a stale age note).
 - Use the stored gender and pronouns accurately and respectfully without enforcing gender stereotypes or limiting activities by gender.
-- Never recommend corporal punishment, shaming, humiliation, fear-based threats, silent treatment, or developmentally unrealistic demands.
+- Never recommend corporal punishment, shaming, humiliation, fear-based threats, harsh/prolonged isolation during distress, silent treatment, or developmentally unrealistic demands.
 
 ## Safety Boundaries
 
@@ -41,7 +42,7 @@ Save generated Markdown deliverables using the filename pattern `YYYY-MM-DD-<chi
 - Skill and habit teaching plans → `coaching/teaching-plans/`
 - Daily or task-specific routines → `coaching/routines/`
 - Personalized parent learning guides & stage primers → `coaching/guides/`
-- Calm-moment practice logs & 1-week micro-habits → `coaching/practice/`
+- Calm-moment practice logs & 1-week micro-practice experiments → `coaching/practice/`
 - Periodic progress and age-transition reviews → `coaching/reviews/`
 
 Include YAML frontmatter recording `child_id`, `child_age_at_time`, `developmental_stage`, `date`, `topic`, and `frameworks_used` (plus optional `caregiver_id`, `last_practiced`, and `next_review_date` for guides and practice logs) so notes remain searchable across age transitions.
@@ -54,10 +55,11 @@ Include YAML frontmatter recording `child_id`, `child_age_at_time`, `development
 | `profiles/caregivers/` | Optional self-authored caregiver profiles (`<slug>.md`), templates, and `family-agreements.md` |
 | `scripts/child_profile.py` | Deterministic CLI to create, list, show, and switch child profiles with dynamic age/stage & transition countdown |
 | `scripts/caregiver_profile.py` | Non-blocking CLI to manage optional caregiver profiles and shared `family-agreements.md` |
-| `knowledge/` | Shared developmental stages, scientific frameworks, safety boundaries, and `parent-learning/` evergreen guides |
+| `scripts/evidence_audit.py` | Deterministic CLI to check `knowledge/` verification freshness and lint for blocklisted superseded/pop-science claims |
+| `knowledge/` | Shared developmental stages, scientific frameworks, evidence standards & anti-neuromyth blocklist, safety boundaries, and `parent-learning/` evergreen guides |
 | `coaching/` | Generated Markdown coaching outputs (`situations/`, `teaching-plans/`, `routines/`, `guides/`, `practice/`, `reviews/`) |
 | `prompts/` | Ready-to-paste structured prompt templates |
-| `workflows/` | End-to-end human-readable parenting workflow playbooks |
+| `workflows/` | End-to-end human-readable parenting workflow playbooks (including annual scientific currency audit) |
 | `.agents/skills/` | Canonical portable Agent Skills (Antigravity `/name`, Codex `$name`, OpenCode `skill` tool) |
 | `.agents/agents/` | Specialized Antigravity custom subagents (`agent.md`) |
 | `.codex/agents/` | Specialized Codex custom subagents (`*.toml`) |
@@ -93,6 +95,9 @@ python3 scripts/caregiver_profile.py list
 python3 scripts/caregiver_profile.py show --include-agreements
 python3 scripts/caregiver_profile.py create --name "<name>" --role "parent" --growth-edges "<self-identified focus>"
 python3 scripts/caregiver_profile.py init-agreements
+
+python3 scripts/evidence_audit.py check
+python3 scripts/evidence_audit.py lint
 ```
 
 ## Privacy Note

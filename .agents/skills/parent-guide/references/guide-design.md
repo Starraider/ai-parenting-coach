@@ -4,7 +4,7 @@ Keep generated parent guides crisp, calm, and **usable by a tired parent in 5–
 
 ## Design Standards
 
-1. **Explain the "why" simply:** Translate developmental neuroscience and psychology (e.g., prefrontal maturity, extinction burst, ZPD, overjustification effect) into everyday language.
+1. **Behavioral-first explanations:** Follow [../../../../knowledge/evidence-standards.md](../../../../knowledge/evidence-standards.md). Explain *why* a strategy works using observable psychological and cognitive mechanisms (arousal load, working memory capacity, predictability, contingent reinforcement, relationship safety)—avoid speculative brain-region storytelling, neuromyths, or citing trade books as primary scientific evidence. State scope/boundary conditions plainly when relevant.
 2. **Stay balanced across extremes:** Unless tailored to one caregiver's stated growth edge, cover both **permissive-leaning traps** (giving in to stop tears, endless negotiating) and **strict-leaning traps** (lecturing mid-storm, threats, rushing independence).
 3. **Use real-life anchors:** When `coaching/situations/` contains recent notes for the child, adapt 1–2 examples and pocket scripts to those real scenarios (e.g., playground exits, tablet cutoff, bedtime).
 4. **Actionable takeaway rule:** End every guide with **exactly one** concrete 1-week micro-practice experiment—small enough to actually do daily—and 2–3 self-check reflection prompts.

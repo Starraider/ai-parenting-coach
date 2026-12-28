@@ -28,10 +28,12 @@ frameworks_used:
 
 > "<Short exact script that felt natural to say>"
 
-## 1-Week Micro-Habit
+## 1-Week Micro-Practice Experiment (Implementation Intention)
 
 - **When I notice:** <Trigger cue>
 - **I will try:** <One concrete, small response>
+
+*(Onboarding trial: durable habit automaticity typically takes 6–10+ weeks of cued repetition—Singh et al., 2024.)*
 
 ## Next Refresher
 

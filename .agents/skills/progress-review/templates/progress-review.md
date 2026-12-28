@@ -39,6 +39,7 @@ frameworks_used:
 - **Recommended topic guide:** <1 guide matching recurring friction from `coaching/situations/` or `knowledge/parent-learning/curriculum-index.md`>
 - **Overdue guide refreshers:** <Any guide in `coaching/guides/` past `next_review_date` for `/practice-parenting`, or "None due.">
 - **Caregiver / family-agreements check-in:** <Optional neutral reflection if caregiver profiles exist, or "Optional — not configured.">
+- **Knowledge-base currency check:** <Output from `scripts/evidence_audit.py check --warn-only`, or "All knowledge files current.">
 
 ## Safety / Specialist Check
 

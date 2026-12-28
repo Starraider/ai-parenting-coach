@@ -42,7 +42,7 @@ frameworks_used:
 - **Rhythm:** <Daily or weekly reset check-in>
 - **Definition of done:** <Clear standard>
 
-## 3. Labeled Process Praise Examples
+## 3. Specific Behavioral & Strategy Praise (Labeled Praise)
 
 - "<Specific effort/strategy praise 1>"
 - "<Specific effort/strategy praise 2>"

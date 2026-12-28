@@ -498,13 +498,15 @@ Please use the parent-educator agent to help Alex and Sam create a neutral co-pa
 
 ### 4. `developmental-psychologist` — The Science & Safety Double-Checker
 
-- **When to use it:** Whenever you want a **second pair of eyes** on any draft advice, teaching plan, routine, or guide! It checks six things:
+- **When to use it:** Whenever you want a **second pair of eyes** on any draft advice, teaching plan, routine, or guide! It checks eight things:
   1. Is this truly realistic for my child's exact age?
   2. Does it match proven child-development science?
-  3. Are there any hidden shaming words, threats, or unrealistic pressures?
+  3. Are there any hidden shaming words, threats, reactive bribes, or unrealistic pressures?
   4. Are pronouns accurate and free of gender stereotypes?
   5. Are there any medical or safety red flags we should ask a doctor or professional about?
   6. Is it fair and neutral between co-parents?
+  7. Does it stay up to date and steer clear of outdated pop-science myths?
+  8. Do all the recommendations fit together without contradicting each other?
 - **What it can and cannot touch:** It is **read-only**. It will **never** create, change, or delete any of your files—it only reads and sends back a clear report (*PASS*, *PASS WITH EDITS*, or *ESCALATE (SAFETY)*) with ready-to-use wording tweaks.
 
 **Antigravity:**

@@ -43,10 +43,12 @@ ai-parenting-coach/
 │   └── caregivers/                  # Optional self-authored parent profiles & family-agreements.md
 ├── scripts/
 │   ├── child_profile.py             # Stdlib Python CLI for child profile CRUD & live age/stage/transition info
-│   └── caregiver_profile.py         # Non-blocking CLI for optional caregiver profiles & family agreements
+│   ├── caregiver_profile.py         # Non-blocking CLI for optional caregiver profiles & family agreements
+│   └── evidence_audit.py            # Freshness checker & superseded/pop-science blocklist linter
 ├── knowledge/                       # Shared scientific reference library
-│   ├── developmental-stages.md      # 6 age bands (0–17+ yrs), brain/EF, expectations & cleanup benchmarks
-│   ├── scientific-frameworks.md     # Attachment, Gottman, SDT, ZPD, CPS, Coparenting, Adult Rehearsal
+│   ├── developmental-stages.md      # 6 age bands (0–17+ yrs), EF benchmarks & cleanup expectations
+│   ├── scientific-frameworks.md     # 11 tiered evidence-based frameworks with modern syntheses & boundaries
+│   ├── evidence-standards.md        # 3-tier evidence rubric, citation rules & anti-neuromyth blocklist
 │   ├── safety-and-boundaries.md     # Non-clinical scope, red flags, escalation & co-parent neutrality
 │   └── parent-learning/             # Curriculum index + 3 static evergreen reference guides
 ├── coaching/                        # Generated Markdown deliverables
@@ -55,7 +57,7 @@ ai-parenting-coach/
 │   ├── teaching-plans/              # Scaffolded skill-teaching plans
 │   ├── routines/                    # Step-by-step daily/task routines
 │   ├── guides/                      # Tailored parent guides, stage primers & co-parent alignment
-│   ├── practice/                    # Role-play/refresher logs & 1-week micro-habits
+│   ├── practice/                    # Role-play/refresher logs & 1-week micro-practice experiments
 │   └── reviews/                     # Weekly/monthly reviews & age-transition updates
 ├── prompts/                         # Copy-paste structured prompt templates
 │   ├── README.md
@@ -72,7 +74,8 @@ ai-parenting-coach/
 │   ├── 02-acute-situation-workflow.md
 │   ├── 03-teach-habit-workflow.md
 │   ├── 04-age-transition-review.md
-│   └── 05-parent-learning-and-practice.md
+│   ├── 05-parent-learning-and-practice.md
+│   └── 06-scientific-currency-audit.md
 ├── opencode.json                    # Project-level OpenCode config (enables skill permissions)
 ├── .agents/
 │   ├── skills/                      # Canonical portable Agent Skills (shared by all 3 clients)
@@ -128,14 +131,14 @@ Each specialist exists natively in all three clients with identical responsibili
 
 | Agent | Role | Access | Definitions |
 | --- | --- | --- | --- |
-| `developmental-psychologist` | Audits coaching drafts, parent guides, practice feedback, and co-parent neutrality for age appropriateness, scientific rigor, non-stereotyping, and safety red flags | Read-only | [Antigravity](.agents/agents/developmental-psychologist/agent.md) · [Codex](.codex/agents/developmental-psychologist.toml) · [OpenCode](.opencode/agents/developmental-psychologist.md) |
+| `developmental-psychologist` | Audits coaching drafts, parent guides, practice feedback, and co-parent neutrality across 8 checks: age appropriateness, evidence alignment, harm/anti-patterns, gender/bias, safety/scope, co-parent neutrality, scientific currency/anti-neuromyths, and cross-framework consistency | Read-only | [Antigravity](.agents/agents/developmental-psychologist/agent.md) · [Codex](.codex/agents/developmental-psychologist.toml) · [OpenCode](.opencode/agents/developmental-psychologist.md) |
 | `situation-response-coach` | Handles acute and recurring parenting situations with scripts and repair steps | Writes only to `coaching/situations/` | [Antigravity](.agents/agents/situation-response-coach/agent.md) · [Codex](.codex/agents/situation-response-coach.toml) · [OpenCode](.opencode/agents/situation-response-coach.md) |
 | `habit-and-learning-designer` | Designs scaffolded skill-teaching plans and daily/task routines | Writes only to `coaching/teaching-plans/` and `coaching/routines/` | [Antigravity](.agents/agents/habit-and-learning-designer/agent.md) · [Codex](.codex/agents/habit-and-learning-designer.toml) · [OpenCode](.opencode/agents/habit-and-learning-designer.md) |
 | `parent-educator` | Creates tailored parent learning guides, stage primers, co-parent alignment guides, and short calm-moment practice drills | Writes only to `coaching/guides/` and `coaching/practice/` | [Antigravity](.agents/agents/parent-educator/agent.md) · [Codex](.codex/agents/parent-educator.toml) · [OpenCode](.opencode/agents/parent-educator.md) |
 
 ## Scientific Basis and Safety
 
-All coaching guidance is grounded in peer-reviewed developmental psychology frameworks summarized in [knowledge/scientific-frameworks.md](knowledge/scientific-frameworks.md) and age-band capabilities in [knowledge/developmental-stages.md](knowledge/developmental-stages.md). This system is an educational coaching tool—not medical, psychiatric, or legal advice. See [knowledge/safety-and-boundaries.md](knowledge/safety-and-boundaries.md) for clinical boundaries and escalation criteria.
+All coaching guidance is grounded in peer-reviewed developmental psychology frameworks summarized in [knowledge/scientific-frameworks.md](knowledge/scientific-frameworks.md), governed by the Evidence Tiers and anti-neuromyth rules in [knowledge/evidence-standards.md](knowledge/evidence-standards.md), and tailored to age-band capabilities in [knowledge/developmental-stages.md](knowledge/developmental-stages.md). This system is an educational coaching tool—not medical, psychiatric, or legal advice. See [knowledge/safety-and-boundaries.md](knowledge/safety-and-boundaries.md) for clinical boundaries and escalation criteria.
 
 ## Privacy
 

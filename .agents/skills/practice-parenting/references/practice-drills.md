@@ -1,6 +1,6 @@
 # Practice Drills Reference
 
-Short, structured formats designed to take **3–5 minutes** and build real stress-resilient reflexes (Framework 10: Deliberate Practice & Retrieval Practice).
+Short, structured formats designed to take **3–5 minutes** and build real stress-resilient reflexes (Framework 10: Behavioral Skills Training [BST], Implementation Intentions & Retrieval Practice).
 
 ---
 
@@ -16,7 +16,7 @@ Best for building automatic verbal and emotional habits before a tough moment hi
 - **Round 3 (Optional retry or repair):** Either rehearse the tweaked line once more so the brain ends on a successful repetition, or rehearse a brief repair line if the parent felt they snapped.
 
 **Feedback format (keep under 80 words per turn):**
-- **What worked:** 1 specific labeled process-praise observation.
+- **What worked:** 1 specific behavioral/strategy praise observation.
 - **Tiny tweak:** 1 concrete adjustment + exact 1-sentence drop-in phrase.
 
 ---

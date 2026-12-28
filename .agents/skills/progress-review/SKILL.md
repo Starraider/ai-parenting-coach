@@ -24,10 +24,10 @@ Synthesize saved coaching outputs for the active child, check for developmental 
    - `coaching/teaching-plans/`
    - `coaching/routines/`
    - `coaching/guides/` (note any guide whose `next_review_date` is today or earlier)
-   - `coaching/practice/` (note active 1-week micro-habits)
+   - `coaching/practice/` (note active 1-week micro-practice experiments)
    - `coaching/reviews/` (most recent prior review, if any)
 
-   Flag if any earlier note carries a **different** `developmental_stage` than the child's current stage—that signals an age transition requiring updated expectations.
+   Flag if any earlier note carries a **different** `developmental_stage` than the child's current stage—that signals an age transition requiring updated expectations. Also run `python3 scripts/evidence_audit.py check --warn-only` (non-blocking) to notice if any `knowledge/` file is due for an annual scientific-currency review.
 
    Completion: all relevant coaching notes, overdue guide refreshers, and any stage-band transitions are inventoried.
 
@@ -44,6 +44,7 @@ Synthesize saved coaching outputs for the active child, check for developmental 
      - Suggest 1 topic guide (`/parent-guide`) matching recurring friction in `coaching/situations/`.
      - Flag any guide in `coaching/guides/` past its `next_review_date` for a 2–3 minute `/practice-parenting` refresher.
      - If caregiver profiles or `family-agreements.md` exist, invite a quick self-check on each caregiver's growth edge or shared non-negotiables (never blame a partner).
+     - If `evidence_audit.py check --warn-only` flagged any overdue `knowledge/` files, note them briefly and suggest running `workflows/06-scientific-currency-audit.md`.
 
 5. **Save the review.**
    Write `coaching/reviews/YYYY-MM-DD-<child-slug>-review.md` using [templates/progress-review.md](templates/progress-review.md) and report the saved file path.

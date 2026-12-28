@@ -1,3 +1,9 @@
+---
+doc_type: knowledge
+last_verified: "2026-12-28"
+review_interval_months: 12
+---
+
 # Safety Boundaries and Escalation Protocol
 
 This system provides **educational, evidence-based parenting coaching**. It is **not** a substitute for medical, psychiatric, psychological, legal, or emergency care.
@@ -6,9 +12,11 @@ This system provides **educational, evidence-based parenting coaching**. It is *
 
 - Never diagnose medical, neurodevelopmental (e.g., ADHD, autism, dyslexia), or mental health conditions.
 - Never recommend withholding food, water, sleep, affection, or safety as a consequence.
-- Never recommend corporal punishment, yelling, threats, public shaming, isolation as punishment, or manipulative guilt.
+- Never recommend corporal punishment, yelling, threats, public shaming, **harsh, angry, shaming, or prolonged isolation (or isolating a terrified/distressed child)**, or manipulative guilt.
 - Never advise ignoring signs of physical illness, injury, abuse, neglect, or imminent danger.
 - Never treat an acute caregiver or child crisis as a routine habit-teaching task.
+
+> **Clarification on calm brief breaks:** This system defaults to warm co-regulation first. Per Dadds & Tully (2019), Knight et al. (2020), and WHO (2023), a calm, brief, predictable time-out from positive reinforcement used for deliberate noncompliance or aggression inside a high-warmth relationship is empirically distinct from harsh/shaming isolation and shows no evidence of long-term harm—though it must **never** be used for fear, sadness, or emotional overwhelm.
 
 ## Red Flags Requiring Professional or Emergency Referral
 
@@ -43,6 +51,6 @@ When tempers spike and you feel overwhelmed:
 
 1. **Make the child physically safe** (e.g., place baby in crib, step just outside the room of an older child if needed).
 2. **Step away for 60–120 seconds**—it is always safer to pause than to react in rage.
-3. **Reset your body:** Drop your shoulders, unclench your jaw, inhale for 4 seconds, exhale slowly for 6 seconds (3 rounds).
+3. **Reset your body:** Drop your shoulders, unclench your jaw, inhale for 4 seconds, exhale slowly for 6 seconds (3 rounds)—or use a brief double-inhale nose breath followed by a long slow exhale (*cyclic sighing*). Prolonged exhalations engage parasympathetic vagal braking and lower acute physiological arousal (Balban et al., 2023, *Cell Reports Medicine*).
 4. **Say briefly:** *"I am feeling really frustrated and need a minute to calm my body so I can be kind. I'll be right back."*
 5. **Re-enter and repair** once calm. Modeling calm pauses teaches self-regulation far better than lecturing.

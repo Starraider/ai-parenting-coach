@@ -6,7 +6,7 @@ license: CC-BY-4.0
 
 # Practice Parenting
 
-Run a low-stakes, 3–5 minute behavioral rehearsal grounded in [../../../knowledge/scientific-frameworks.md](../../../knowledge/scientific-frameworks.md) (Framework 10: Adult Learning, Behavioral Rehearsal & Deliberate Practice) and save the concise practice log under `coaching/practice/`.
+Run a low-stakes, 3–5 minute behavioral rehearsal grounded in [../../../knowledge/scientific-frameworks.md](../../../knowledge/scientific-frameworks.md) (Framework 10: Adult Behavioral Skills Training [BST], Implementation Intentions & Retrieval Practice) and save the concise practice log under `coaching/practice/`.
 
 ## Steps
 
@@ -27,13 +27,13 @@ Run a low-stakes, 3–5 minute behavioral rehearsal grounded in [../../../knowle
 3. **Run the short rehearsal interactively.**
    - Keep each turn brisk (2–4 sentences per child line or prompt).
    - After **each** parent reply, give:
-     1. **1 labeled process-praise strength** (what worked and why).
+     1. **1 specific behavioral/strategy praise strength** (what worked and why).
      2. **1 concrete, framework-backed tweak** (short drop-in phrase).
      3. Invite a quick retry or move to the next round (2–3 rounds total—stop while energy is positive).
 
 4. **Save the practice summary.**
    Write `coaching/practice/YYYY-MM-DD-<target-slug>-<topic-slug>-practice.md` using [templates/practice-log.md](templates/practice-log.md) recording:
-   - Drill mode, key win, 1 phrase to keep, **1-week micro-habit**, and `next_review_date` (+14 days).
+   - Drill mode, key win, 1 phrase to keep, **1-week micro-practice experiment** (framed as an If-Then Implementation Intention; note durable habit consolidation typically takes 6–10+ weeks of cued repetition per Singh et al., 2024), and `next_review_date` (+14 days).
    - If the drill practiced a saved guide in `coaching/guides/`, **offer** (ask first before modifying) to update that guide's `last_practiced` and `next_review_date` frontmatter.
 
 ## Boundaries
